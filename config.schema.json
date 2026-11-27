@@ -1,0 +1,256 @@
+{
+  "pluginAlias": "WhatsAppIsraelHebrew",
+  "pluginType": "platform",
+  "singular": true,
+  "headerDisplay": "<div dir=\"rtl\"><b>הודעות וואטסאפ בעברית מ‑Apple Home.</b> כל הודעה = מתג. מפעילים את המתג באוטומציה ← ההודעה נשלחת לקבוצה.<br><small>WhatsApp messages in Hebrew from Apple Home. Each message is a switch; turn it on in an automation to send it.</small><br><a href=\"https://github.com/orenasher/homebridge-whatsapp-israel-hebrew#readme\">📖 מדריך צעד‑אחר‑צעד / Step‑by‑step guide</a></div>",
+  "footerDisplay": "<div dir=\"rtl\"><small>משתנים שאפשר לכתוב בתוך ההודעה / Placeholders: <code>{time}</code> שעה, <code>{date}</code> תאריך, <code>{day}</code> יום בשבוע, <code>{name}</code> שם ההודעה, <code>{home}</code> שם הבית</small></div>",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "שם / Name",
+        "type": "string",
+        "default": "WhatsApp Israel Hebrew",
+        "required": true
+      },
+      "provider": {
+        "title": "שירות שליחה / Sending service",
+        "type": "string",
+        "default": "greenapi",
+        "oneOf": [
+          { "title": "Green API – תומך בקבוצות (מומלץ) / supports groups (recommended)", "enum": ["greenapi"] },
+          { "title": "CallMeBot – רק לטלפון שלך, בלי קבוצות / only to your own phone, no groups", "enum": ["callmebot"] }
+        ]
+      },
+      "greenApi": {
+        "title": "Green API",
+        "type": "object",
+        "properties": {
+          "idInstance": { "title": "idInstance", "type": "string", "placeholder": "7105123456" },
+          "apiToken": { "title": "apiTokenInstance", "type": "string" },
+          "apiUrl": {
+            "title": "apiUrl (מהעמוד של ה‑Instance / from the instance page)",
+            "type": "string",
+            "default": "https://api.green-api.com",
+            "placeholder": "https://7105.api.greenapi.com"
+          }
+        }
+      },
+      "callMeBot": {
+        "title": "CallMeBot",
+        "type": "object",
+        "properties": {
+          "phone": { "title": "מספר הטלפון שלך / Your phone", "type": "string", "placeholder": "0541234567" },
+          "apiKey": { "title": "API key", "type": "string" }
+        }
+      },
+      "defaultTarget": {
+        "title": "לאן לשלוח (ברירת מחדל) / Default destination",
+        "type": "object",
+        "properties": {
+          "groupName": {
+            "title": "שם הקבוצה בוואטסאפ, בדיוק כמו באפליקציה / WhatsApp group name, exactly as in the app",
+            "type": "string",
+            "placeholder": "התראות הבית"
+          },
+          "chatId": {
+            "title": "או מזהה קבוצה / or chat ID",
+            "type": "string",
+            "placeholder": "120363012345678901@g.us"
+          },
+          "phone": {
+            "title": "או מספר טלפון / or phone number",
+            "type": "string",
+            "placeholder": "0541234567"
+          }
+        }
+      },
+      "messages": {
+        "title": "ההודעות שלי / My messages",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "title": "שם המתג ב‑Apple Home / Switch name",
+              "type": "string",
+              "required": true,
+              "placeholder": "דלת הכניסה נפתחה"
+            },
+            "text": {
+              "title": "טקסט ההודעה / Message text",
+              "type": "string",
+              "required": true,
+              "placeholder": "🚪 דלת הכניסה נפתחה ב‑{time}"
+            },
+            "enabled": {
+              "title": "פעילה / Enabled",
+              "type": "boolean",
+              "default": true
+            },
+            "urgent": {
+              "title": "דחופה – נשלחת גם בשעות שקט / Urgent – sent during quiet hours too",
+              "type": "boolean",
+              "default": false
+            },
+            "groupName": {
+              "title": "קבוצה אחרת להודעה הזו (לא חובה) / Different group for this message (optional)",
+              "type": "string"
+            },
+            "chatId": {
+              "title": "מזהה צ'אט אחר (לא חובה) / Different chat ID (optional)",
+              "type": "string"
+            },
+            "cooldownSeconds": {
+              "title": "לא לשלוח שוב תוך (שניות) / Don't resend within (seconds)",
+              "type": "integer",
+              "minimum": 0,
+              "placeholder": 30
+            },
+            "noPrefix": {
+              "title": "בלי הקידומת / Without prefix",
+              "type": "boolean",
+              "default": false
+            }
+          }
+        }
+      },
+      "prefix": {
+        "title": "קידומת לכל הודעה (לא חובה) / Prefix for every message (optional)",
+        "type": "string",
+        "placeholder": "🏠 "
+      },
+      "homeName": {
+        "title": "שם הבית עבור {home} / Home name for {home}",
+        "type": "string",
+        "placeholder": "בית אשר"
+      },
+      "cooldownSeconds": {
+        "title": "זמן המתנה בין שתי הודעות זהות (שניות) / Default cooldown (seconds)",
+        "type": "integer",
+        "default": 30,
+        "minimum": 0
+      },
+      "quietHours": {
+        "title": "שעות שקט / Quiet hours",
+        "type": "object",
+        "properties": {
+          "enabled": { "title": "להפעיל שעות שקט / Enable", "type": "boolean", "default": false },
+          "start": { "title": "מ‑ / From", "type": "string", "default": "23:00", "pattern": "^\\d{1,2}:\\d{2}$" },
+          "end": { "title": "עד / Until", "type": "string", "default": "07:00", "pattern": "^\\d{1,2}:\\d{2}$" }
+        }
+      },
+      "masterSwitch": {
+        "title": "מתג ראשי להשתקת כל ההתראות / Master switch to mute all alerts",
+        "type": "boolean",
+        "default": true
+      },
+      "masterSwitchName": {
+        "title": "שם המתג הראשי / Master switch name",
+        "type": "string",
+        "default": "התראות וואטסאפ"
+      },
+      "groupAccessory": {
+        "title": "לאחד את כל המתגים לאביזר אחד ב‑Apple Home / Group all switches into one accessory",
+        "type": "boolean",
+        "default": false
+      },
+      "groupAccessoryName": {
+        "title": "שם האביזר המאוחד / Grouped accessory name",
+        "type": "string",
+        "default": "הודעות וואטסאפ"
+      },
+      "logGroups": {
+        "title": "להציג בלוג את רשימת הקבוצות שלי (Green API) / Log my group list",
+        "type": "boolean",
+        "default": false
+      },
+      "sendTestOnStartup": {
+        "title": "לשלוח הודעת בדיקה בהפעלה / Send a test message on startup",
+        "type": "boolean",
+        "default": false
+      },
+      "debug": {
+        "title": "לוג מפורט / Debug log",
+        "type": "boolean",
+        "default": false
+      }
+    }
+  },
+  "layout": [
+    "name",
+    {
+      "type": "fieldset",
+      "title": "1. חיבור לוואטסאפ / WhatsApp connection",
+      "expandable": true,
+      "expanded": true,
+      "items": [
+        "provider",
+        {
+          "type": "section",
+          "condition": { "functionBody": "return !model.provider || model.provider === 'greenapi';" },
+          "items": ["greenApi.idInstance", "greenApi.apiToken", "greenApi.apiUrl"]
+        },
+        {
+          "type": "section",
+          "condition": { "functionBody": "return model.provider === 'callmebot';" },
+          "items": ["callMeBot.phone", "callMeBot.apiKey"]
+        }
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "2. לאן לשלוח / Destination",
+      "expandable": true,
+      "expanded": true,
+      "items": ["defaultTarget.groupName", "defaultTarget.chatId", "defaultTarget.phone", "logGroups"]
+    },
+    {
+      "type": "fieldset",
+      "title": "3. ההודעות שלי / My messages",
+      "expandable": true,
+      "expanded": true,
+      "items": [
+        {
+          "key": "messages",
+          "type": "array",
+          "orderable": true,
+          "buttonText": "➕ הוספת הודעה / Add message",
+          "items": [
+            "messages[].name",
+            "messages[].text",
+            "messages[].enabled",
+            "messages[].urgent",
+            {
+              "type": "fieldset",
+              "title": "מתקדם / Advanced",
+              "expandable": true,
+              "expanded": false,
+              "items": ["messages[].groupName", "messages[].chatId", "messages[].cooldownSeconds", "messages[].noPrefix"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "4. הגדרות נוספות / More settings",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "prefix",
+        "homeName",
+        "cooldownSeconds",
+        "quietHours.enabled",
+        "quietHours.start",
+        "quietHours.end",
+        "masterSwitch",
+        "masterSwitchName",
+        "groupAccessory",
+        "groupAccessoryName",
+        "sendTestOnStartup",
+        "debug"
+      ]
+    }
+  ]
+}

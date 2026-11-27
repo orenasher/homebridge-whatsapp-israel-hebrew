@@ -1,0 +1,46 @@
+{
+  "name": "homebridge-whatsapp-israel-hebrew",
+  "displayName": "WhatsApp Israel Hebrew",
+  "version": "1.0.0",
+  "description": "Send WhatsApp messages in Hebrew to a group or phone from Apple Home automations — one switch per message. שליחת הודעות וואטסאפ בעברית לקבוצה מתוך אוטומציות של Apple Home.",
+  "main": "index.js",
+  "license": "MIT",
+  "author": "Oren Asher",
+  "homepage": "https://github.com/orenasher/homebridge-whatsapp-israel-hebrew#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orenasher/homebridge-whatsapp-israel-hebrew.git"
+  },
+  "bugs": {
+    "url": "https://github.com/orenasher/homebridge-whatsapp-israel-hebrew/issues"
+  },
+  "funding": {
+    "type": "paypal",
+    "url": "https://paypal.me/orenasher"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "homebridge",
+    "homekit",
+    "whatsapp",
+    "notifications",
+    "hebrew",
+    "israel",
+    "green-api",
+    "callmebot"
+  ],
+  "engines": {
+    "homebridge": "^1.8.0 || ^2.0.0-beta.0",
+    "node": "^18.20.4 || ^20.15.1 || ^22 || ^24"
+  },
+  "files": [
+    "index.js",
+    "config.schema.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node test/test.js"
+  }
+}
