@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 — 2026-11-28
+
+### מה חדש
+- **שינוי שם מתג בלי לשבור אוטומציות:** שדה חדש "מזהה קבוע" (`id`) בכל הודעה. כשהוא מוגדר, אפשר לשנות את שם המתג וה‑Apple Home ישמור על אותו מתג ועל כל האוטומציות שלו.
+- הגנת הכפילויות (זמן ההמתנה) עובדת לפי המזהה הקבוע.
+
+### What's new
+- **Rename switches without breaking automations:** new per-message "Stable ID" (`id`) field. When set, you can rename a switch and Apple Home keeps the same switch and all its automations.
+- Duplicate protection (cooldown) now tracks the stable ID.
+
 ## 1.0.0 — 2026-11-27
 
 ### מה חדש

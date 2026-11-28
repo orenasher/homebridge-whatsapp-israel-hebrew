@@ -135,6 +135,19 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(50);
   assert.ok(sent[2].url.includes('phone=972546360000') && sent[2].url.includes(encodeURIComponent('עולם')));
 
+  // rename with a stable id keeps the same switch subtype (Apple Home automations survive)
+  const subtypes = (cfgMsgs) => {
+    const a = makeApi(); plugin(a);
+    new a.Platform(log, { provider: 'callmebot', callMeBot: { phone: '0546360000', apiKey: 'k' }, groupAccessory: true, masterSwitch: false, messages: cfgMsgs }, a);
+    a.emit('didFinishLaunching');
+    return a.registered[0].services.filter((s) => s.UUID === 'switch').map((s) => [s.subtype, s.getCharacteristic(Characteristic.Name).value]);
+  };
+  const before = subtypes([{ name: 'וואטסאפ דלת', text: 'x' }]);
+  const after = subtypes([{ name: 'WhatsApp דלת', id: 'וואטסאפ דלת', text: 'x' }]);
+  await wait(20);
+  assert.strictEqual(before[0][0], after[0][0], 'same subtype after rename');
+  assert.strictEqual(after[0][1], 'WhatsApp דלת', 'new visible name');
+
   const errors = logs.filter((l) => l.startsWith('E '));
   assert.strictEqual(errors.length, 0, errors.join('\n'));
   console.log('All tests passed ✔');

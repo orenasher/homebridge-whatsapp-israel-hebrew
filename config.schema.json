@@ -101,6 +101,11 @@
               "title": "מזהה צ'אט אחר (לא חובה) / Different chat ID (optional)",
               "type": "string"
             },
+            "id": {
+              "title": "מזהה קבוע (לא לשנות) / Stable ID (don't change)",
+              "type": "string",
+              "description": "שומר על המתג ועל האוטומציות כשמשנים את שם המתג. ריק = לפי השם. / Keeps the switch and its automations when you rename it. Empty = based on the name."
+            },
             "cooldownSeconds": {
               "title": "לא לשלוח שוב תוך (שניות) / Don't resend within (seconds)",
               "type": "integer",
@@ -226,7 +231,7 @@
               "title": "מתקדם / Advanced",
               "expandable": true,
               "expanded": false,
-              "items": ["messages[].groupName", "messages[].chatId", "messages[].cooldownSeconds", "messages[].noPrefix"]
+              "items": ["messages[].groupName", "messages[].chatId", "messages[].cooldownSeconds", "messages[].noPrefix", "messages[].id"]
             }
           ]
         }

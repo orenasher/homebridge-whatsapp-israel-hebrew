@@ -196,7 +196,9 @@ class WhatsAppIsraelHebrewPlatform {
 
     this.messages = (Array.isArray(this.config.messages) ? this.config.messages : [])
       .filter((m) => m && m.name && m.text)
-      .map((m) => ({ ...m, name: String(m.name).trim() }));
+      // `id` keeps the HomeKit identity stable, so the visible name can be renamed
+      // later without breaking Apple Home automations. Falls back to the name.
+      .map((m) => ({ ...m, name: String(m.name).trim(), key: String(m.id || m.name).trim() }));
 
     if (!this.provider.ready) {
       this.log.warn('WhatsApp connection details are missing - fill them in the plugin settings. / חסרים פרטי חיבור לוואטסאפ - יש למלא אותם בהגדרות הפלאגין.');
@@ -241,7 +243,7 @@ class WhatsAppIsraelHebrewPlatform {
       const acc = this.getOrCreate(UUIDGen.generate(`${PLATFORM_NAME}:group`), groupName);
       const keep = new Set();
       this.messages.forEach((m, i) => {
-        const subtype = `msg-${UUIDGen.generate(m.name).slice(0, 8)}`;
+        const subtype = `msg-${UUIDGen.generate(m.key).slice(0, 8)}`;
         keep.add(subtype);
         const sw = acc.getServiceById(Service.Switch, subtype) || acc.addService(Service.Switch, m.name, subtype);
         this.bindMessageSwitch(sw, m, i);
@@ -252,7 +254,7 @@ class WhatsAppIsraelHebrewPlatform {
       wanted.add(acc.UUID);
     } else {
       this.messages.forEach((m, i) => {
-        const acc = this.getOrCreate(UUIDGen.generate(`${PLATFORM_NAME}:msg:${m.name}`), m.name);
+        const acc = this.getOrCreate(UUIDGen.generate(`${PLATFORM_NAME}:msg:${m.key}`), m.name);
         const sw = acc.getService(Service.Switch) || acc.addService(Service.Switch, m.name);
         this.bindMessageSwitch(sw, m, i);
         wanted.add(acc.UUID);
@@ -357,12 +359,12 @@ class WhatsAppIsraelHebrewPlatform {
         return;
       }
       const cooldown = Number(message.cooldownSeconds ?? this.config.cooldownSeconds ?? 30);
-      const last = this.lastSent.get(message.name) || 0;
+      const last = this.lastSent.get(message.key || message.name) || 0;
       if (cooldown > 0 && Date.now() - last < cooldown * 1000) {
         this.log.info(`"${message.name}" sent less than ${cooldown}s ago - skipped. / נשלח לפני פחות מ-${cooldown} שניות.`);
         return;
       }
-      this.lastSent.set(message.name, Date.now());
+      this.lastSent.set(message.key || message.name, Date.now());
     }
 
     if (!this.provider.ready) {
