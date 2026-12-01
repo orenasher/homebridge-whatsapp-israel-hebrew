@@ -110,7 +110,7 @@
 
 > לא מוצאים בחיפוש? לפעמים לוקח כמה שעות עד שפלאגין חדש מופיע. אפשר לפתוח את **Terminal** ב‑Homebridge UI (בתפריט ⋮) ולהקליד:
 > ```
-> hb-service add homebridge-whatsapp-israel-hebrew@latest
+> sudo hb-service add homebridge-whatsapp-israel-hebrew@latest
 > ```
 
 ---
