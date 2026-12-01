@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.2 — 2026-12-02
+
+### מה חדש
+- ✅ **תמיכה ב‑Node.js 26** – הפלאגין מסומן עכשיו כתואם ל‑Node 26 ב‑Homebridge UI. אין שינוי בקוד, והעדכון בטוח לחלוטין.
+- ✅ **Node.js 26 support** – the plugin is now marked compatible with Node 26 in Homebridge UI. No code changes.
+
 ## 1.1.1 — 2026-12-01
 
 ### מה חדש
