@@ -1,7 +1,7 @@
 {
   "name": "homebridge-whatsapp-israel-hebrew",
   "displayName": "WhatsApp Israel Hebrew",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Send WhatsApp messages in Hebrew to a group or phone from Apple Home automations — one switch per message. שליחת הודעות וואטסאפ בעברית לקבוצה מתוך אוטומציות של Apple Home.",
   "main": "index.js",
   "license": "MIT",

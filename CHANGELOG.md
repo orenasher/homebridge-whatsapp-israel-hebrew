@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.1 — 2026-12-01
+
+### מה חדש
+- 📖 **מדריך התקנה חדש וידידותי** בעברית ובאנגלית: 6 שלבים פשוטים עם כל הקישורים (WhatsApp Business, ‏Green API), חיבור עם קוד מהטלפון, טבלת "מה צריך לפני שמתחילים", טיפים ופתרון תקלות נפוצות.
+- אין שינוי בקוד, והעדכון בטוח לחלוטין.
+
+### What's new
+- 📖 **New beginner-friendly install guide** in Hebrew and English: 6 simple steps with all the links, phone-code linking, a checklist, tips and troubleshooting.
+- No code changes, so the update is completely safe.
+
 ## 1.1.0 — 2026-11-28
 
 ### מה חדש
