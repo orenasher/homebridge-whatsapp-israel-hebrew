@@ -148,6 +148,38 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   assert.strictEqual(before[0][0], after[0][0], 'same subtype after rename');
   assert.strictEqual(after[0][1], 'WhatsApp דלת', 'new visible name');
 
+  // security pack: 9 new switches, existing ones never move, overflow goes to a 2nd group
+  {
+    const { SECURITY_PACK, MAX_SWITCHES_PER_GROUP } = plugin._internal;
+    assert.strictEqual(SECURITY_PACK.length, 9);
+    const base = { provider: 'callmebot', callMeBot: { phone: '0546360000', apiKey: 'k' }, groupAccessory: true, masterSwitch: false };
+    const many = Array.from({ length: 92 }, (_, i) => ({ name: `msg ${i}`, text: 'x' }));
+    // first run: 92 user messages, no pack
+    const a1 = makeApi(); plugin(a1);
+    new a1.Platform(log, { ...base, messages: many }, a1);
+    a1.emit('didFinishLaunching'); await wait(10);
+    const g1 = a1.registered[0];
+    const before = g1.services.filter((x) => x.UUID === 'switch').map((x) => x.subtype);
+    assert.strictEqual(before.length, 92);
+    // second run (restart) with the pack on, the cached group handed back by Homebridge
+    const a2 = makeApi(); plugin(a2);
+    const p2 = new a2.Platform(log, { ...base, securityPack: true, messages: many }, a2);
+    p2.configureAccessory(g1);
+    a2.emit('didFinishLaunching'); await wait(10);
+    const after1 = g1.services.filter((x) => x.UUID === 'switch').map((x) => x.subtype);
+    assert.deepStrictEqual(after1.slice(0, 92), before, 'existing switches untouched');
+    assert.ok(after1.length <= MAX_SWITCHES_PER_GROUP, 'group 1 within HomeKit limit');
+    const g2 = a2.registered.find((x) => x !== g1);
+    const total = after1.length + (g2 ? g2.services.filter((x) => x.UUID === 'switch').length : 0);
+    assert.strictEqual(total, 101, '92 + 9 security switches');
+    assert.ok(g2 && /2$/.test(g2.displayName), 'overflow group named ...2');
+    // a user message with the same id overrides the pack (no duplicate)
+    const a3 = makeApi(); plugin(a3);
+    const p3 = new a3.Platform(log, { ...base, securityPack: true, messages: [{ id: 'security:firmware', name: 'my fw', text: 'mine' }] }, a3);
+    assert.strictEqual(p3.messages.length, 9);
+    assert.strictEqual(p3.messages.find((m) => m.key === 'security:firmware').text, 'mine');
+  }
+
   const errors = logs.filter((l) => l.startsWith('E '));
   assert.strictEqual(errors.length, 0, errors.join('\n'));
   console.log('All tests passed ✔');

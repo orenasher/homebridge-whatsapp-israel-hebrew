@@ -179,6 +179,13 @@
 
 ---
 
+### 🛡️ חבילת הודעות אבטחה (Linksys)
+
+מי שמשתמש בפלאגין **homebridge-linksys-velop** מקבל ב‑Apple Home חיישני אבטחה. בהגדרות, תחת **"4. חבילות הודעות"**, מסמנים **"חבילת הודעות אבטחה"**, ונוספים 9 מתגים שמתחילים ב‑**"WhatsApp אבטחה"**: מתחזה לראוטר, פורט מלכודת, הגדרות ראוטר שונו, שרת DHCP זר, כניסות SSH, כניסות Homebridge UI, מכשיר לא מוכר, עדכון קושחה לראוטר ואתר מסוכן.
+אחר כך יוצרים אוטומציה לכל חיישן: **"כשהחיישן מזהה" ← הדלק את המתג המתאים**.
+- המתגים הקיימים שלכם לא משתנים, והאוטומציות עליהם נשמרות.
+- רוצים לשנות טקסט של הודעה מהחבילה? מוסיפים ב"ההודעות שלי" הודעה עם אותו **מזהה קבוע** (למשל `security:firmware`), והיא תחליף את זו של החבילה.
+
 ### 🆘 משהו לא עובד?
 
 <details>
@@ -297,6 +304,12 @@ Home app → **Automation** → **+** → choose a trigger → choose the messag
 - Placeholders: `{time}` `{date}` `{day}` `{name}` `{home}`
 - **Enabled**, the **master switch**, **quiet hours** (only **urgent** messages get through) and **cooldown** let you choose exactly what you receive.
 - **Rename a switch without breaking automations:** before renaming, copy the **old** name into the message's **Stable ID** field.
+
+### 🛡️ Security alerts pack (Linksys)
+
+With **homebridge-linksys-velop** you get security sensors in Apple Home. In the settings, under **"4. Message packs"**, tick **"Security alerts pack"** to add 9 switches starting with **"WhatsApp אבטחה"** (router spoofing, trap port, router settings changed, rogue DHCP server, SSH logins, Homebridge UI logins, unknown device, router firmware update, dangerous website). Then make one automation per sensor: **sensor detects → turn on the matching switch**.
+- Your existing switches are not changed, so their automations keep working.
+- To change a pack message's text, add a message in "My messages" with the same **Stable ID** (e.g. `security:firmware`). It replaces the pack's one.
 
 ### 🆘 Troubleshooting
 

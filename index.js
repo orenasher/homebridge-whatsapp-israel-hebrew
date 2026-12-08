@@ -19,6 +19,34 @@ module.exports = (api) => {
   api.registerPlatform(PLUGIN_NAME, PLATFORM_NAME, WhatsAppIsraelHebrewPlatform);
 };
 
+// ---------- built-in message packs ----------
+
+// Security alerts, made for the sensors of homebridge-linksys-velop. Ids are fixed so the
+// switches (and the automations on them) stay the same across updates.
+const SECURITY_PACK = [
+  { id: 'security:router-spoof', name: 'WhatsApp אבטחה מתחזה לראוטר', urgent: true, cooldownSeconds: 600,
+    text: "🚨 אזהרת אבטחה: מכשיר מתחזה לראוטר. ייתכן שמישהו מאזין לתעבורה ברשת. בדוק את 'התראות אבטחה' בהגדרות הפלאגין של Linksys." },
+  { id: 'security:trap-port', name: 'WhatsApp אבטחה פורט מלכודת', urgent: true, cooldownSeconds: 600,
+    text: '🚨 אזהרת אבטחה: מכשיר ברשת ניסה פורט מלכודת. מישהו סורק את הרשת ומחפש פרצה.' },
+  { id: 'security:router-settings', name: 'WhatsApp אבטחה הגדרות ראוטר שונו', urgent: true, cooldownSeconds: 600,
+    text: '⚠️ הגדרות האבטחה של הראוטר השתנו (פורטים, DMZ, UPnP, חומת אש, DNS או Wi-Fi). אם זה לא אתה, בדוק מיד.' },
+  { id: 'security:rogue-dhcp', name: 'WhatsApp אבטחה שרת DHCP זר', urgent: true, cooldownSeconds: 600,
+    text: '🚨 אזהרת אבטחה: שרת DHCP זר פועל ברשת ומחלק כתובות במקום הראוטר.' },
+  { id: 'security:ssh-login', name: 'WhatsApp אבטחה כניסות SSH', urgent: true, cooldownSeconds: 600,
+    text: '⚠️ ניסיונות התחברות ב-SSH למחשב של Homebridge עם סיסמה שגויה, או כניסה מחוץ לבית.' },
+  { id: 'security:ui-login', name: 'WhatsApp אבטחה כניסות Homebridge UI', urgent: false, cooldownSeconds: 600,
+    text: '⚠️ סיסמאות שגויות במסך הכניסה של Homebridge UI.' },
+  { id: 'security:new-device', name: 'WhatsApp אבטחה מכשיר לא מוכר', urgent: false, cooldownSeconds: 300,
+    text: 'ℹ️ מכשיר לא מוכר התחבר לרשת הבית. אם זה לא אורח או מכשיר חדש שלכם, בדקו.' },
+  { id: 'security:firmware', name: 'WhatsApp אבטחה עדכון קושחה לראוטר', urgent: false, cooldownSeconds: 86400,
+    text: 'ℹ️ יש עדכון קושחה זמין לראוטר. כדאי להתקין, עדכונים סוגרים פרצות.' },
+  { id: 'security:malicious-site', name: 'WhatsApp אבטחה אתר מסוכן', urgent: true, cooldownSeconds: 600,
+    text: '🚨 מכשיר בבית ניסה להגיע לאתר מסוכן (נוזקה או פישינג). ייתכן שהמכשיר נגוע.' },
+];
+
+// HomeKit allows up to 100 services per accessory (the info service counts too).
+const MAX_SWITCHES_PER_GROUP = 95;
+
 // ---------- helpers ----------
 
 function nowParts(date = new Date()) {
@@ -200,6 +228,14 @@ class WhatsAppIsraelHebrewPlatform {
       // later without breaking Apple Home automations. Falls back to the name.
       .map((m) => ({ ...m, name: String(m.name).trim(), key: String(m.id || m.name).trim() }));
 
+    // Optional built-in message packs. A message in "My messages" with the same id overrides the pack's.
+    if (this.config.securityPack) {
+      const taken = new Set(this.messages.flatMap((m) => [m.key, m.name]));
+      SECURITY_PACK.forEach((m) => {
+        if (!taken.has(m.id) && !taken.has(m.name)) this.messages.push({ ...m, enabled: true, key: m.id });
+      });
+    }
+
     if (!this.provider.ready) {
       this.log.warn('WhatsApp connection details are missing - fill them in the plugin settings. / חסרים פרטי חיבור לוואטסאפ - יש למלא אותם בהגדרות הפלאגין.');
     }
@@ -240,18 +276,46 @@ class WhatsAppIsraelHebrewPlatform {
 
     if (grouped && this.messages.length) {
       const groupName = this.config.groupAccessoryName || 'הודעות וואטסאפ';
-      const acc = this.getOrCreate(UUIDGen.generate(`${PLATFORM_NAME}:group`), groupName);
-      const keep = new Set();
-      this.messages.forEach((m, i) => {
-        const subtype = `msg-${UUIDGen.generate(m.key).slice(0, 8)}`;
-        keep.add(subtype);
-        const sw = acc.getServiceById(Service.Switch, subtype) || acc.addService(Service.Switch, m.name, subtype);
-        this.bindMessageSwitch(sw, m, i);
+      // Group 1 keeps its original id. Extra groups are only made when group 1 is full.
+      const groupId = (n) => UUIDGen.generate(n === 1 ? `${PLATFORM_NAME}:group` : `${PLATFORM_NAME}:group:${n}`);
+      const groups = [];
+      for (let n = 1; n <= 10; n++) {
+        if (n === 1 || this.cached.has(groupId(n))) groups[n] = { n, acc: null, items: [] };
+      }
+      const subtypeOf = (m) => `msg-${UUIDGen.generate(m.key).slice(0, 8)}`;
+      const homeOf = (subtype) => groups.find((g) => {
+        if (!g) return false;
+        const acc = g.n === 1 ? this.cached.get(groupId(1)) : this.cached.get(groupId(g.n));
+        return acc && acc.getServiceById(Service.Switch, subtype);
       });
-      acc.services
-        .filter((s) => s.UUID === Service.Switch.UUID && s.subtype && !keep.has(s.subtype))
-        .forEach((s) => acc.removeService(s));
-      wanted.add(acc.UUID);
+      // 1st pass: switches that already exist stay exactly where they are.
+      const fresh = [];
+      this.messages.forEach((m, i) => {
+        const g = homeOf(subtypeOf(m));
+        if (g) g.items.push([m, i]); else fresh.push([m, i]);
+      });
+      // 2nd pass: new switches go to the first group with room.
+      fresh.forEach((item) => {
+        let n = 1;
+        while (groups[n] && groups[n].items.length >= MAX_SWITCHES_PER_GROUP) n++;
+        if (!groups[n]) groups[n] = { n, acc: null, items: [] };
+        groups[n].items.push(item);
+      });
+      groups.forEach((g) => {
+        if (!g || (g.n > 1 && !g.items.length)) return;
+        const acc = this.getOrCreate(groupId(g.n), g.n === 1 ? groupName : `${groupName} ${g.n}`);
+        const keep = new Set();
+        g.items.forEach(([m, i]) => {
+          const subtype = subtypeOf(m);
+          keep.add(subtype);
+          const sw = acc.getServiceById(Service.Switch, subtype) || acc.addService(Service.Switch, m.name, subtype);
+          this.bindMessageSwitch(sw, m, i);
+        });
+        acc.services
+          .filter((sv) => sv.UUID === Service.Switch.UUID && sv.subtype && !keep.has(sv.subtype))
+          .forEach((sv) => acc.removeService(sv));
+        wanted.add(acc.UUID);
+      });
     } else {
       this.messages.forEach((m, i) => {
         const acc = this.getOrCreate(UUIDGen.generate(`${PLATFORM_NAME}:msg:${m.key}`), m.name);
@@ -396,4 +460,4 @@ class WhatsAppIsraelHebrewPlatform {
 }
 
 // exported for tests
-module.exports._internal = { fillTemplate, inQuietHours, nowParts, normalizePhone, GreenApiProvider, CallMeBotProvider };
+module.exports._internal = { SECURITY_PACK, MAX_SWITCHES_PER_GROUP, fillTemplate, inQuietHours, nowParts, normalizePhone, GreenApiProvider, CallMeBotProvider };

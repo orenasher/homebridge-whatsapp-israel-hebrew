@@ -18,16 +18,33 @@
         "type": "string",
         "default": "greenapi",
         "oneOf": [
-          { "title": "Green API – תומך בקבוצות (מומלץ) / supports groups (recommended)", "enum": ["greenapi"] },
-          { "title": "CallMeBot – רק לטלפון שלך, בלי קבוצות / only to your own phone, no groups", "enum": ["callmebot"] }
+          {
+            "title": "Green API – תומך בקבוצות (מומלץ) / supports groups (recommended)",
+            "enum": [
+              "greenapi"
+            ]
+          },
+          {
+            "title": "CallMeBot – רק לטלפון שלך, בלי קבוצות / only to your own phone, no groups",
+            "enum": [
+              "callmebot"
+            ]
+          }
         ]
       },
       "greenApi": {
         "title": "Green API",
         "type": "object",
         "properties": {
-          "idInstance": { "title": "idInstance", "type": "string", "placeholder": "7105123456" },
-          "apiToken": { "title": "apiTokenInstance", "type": "string" },
+          "idInstance": {
+            "title": "idInstance",
+            "type": "string",
+            "placeholder": "7105123456"
+          },
+          "apiToken": {
+            "title": "apiTokenInstance",
+            "type": "string"
+          },
           "apiUrl": {
             "title": "apiUrl (מהעמוד של ה‑Instance / from the instance page)",
             "type": "string",
@@ -40,8 +57,15 @@
         "title": "CallMeBot",
         "type": "object",
         "properties": {
-          "phone": { "title": "מספר הטלפון שלך / Your phone", "type": "string", "placeholder": "0541234567" },
-          "apiKey": { "title": "API key", "type": "string" }
+          "phone": {
+            "title": "מספר הטלפון שלך / Your phone",
+            "type": "string",
+            "placeholder": "0541234567"
+          },
+          "apiKey": {
+            "title": "API key",
+            "type": "string"
+          }
         }
       },
       "defaultTarget": {
@@ -120,6 +144,12 @@
           }
         }
       },
+      "securityPack": {
+        "title": "חבילת הודעות אבטחה (9 מתגים, ל‑Linksys) / Security alerts pack (9 switches, for Linksys)",
+        "type": "boolean",
+        "default": false,
+        "description": "מוסיפה 9 מתגי 'WhatsApp אבטחה' לחיישני האבטחה של homebridge-linksys-velop. לא משנה מתגים קיימים. / Adds 9 'WhatsApp אבטחה' switches for the homebridge-linksys-velop security sensors. Existing switches are not changed."
+      },
       "prefix": {
         "title": "קידומת לכל הודעה (לא חובה) / Prefix for every message (optional)",
         "type": "string",
@@ -140,9 +170,23 @@
         "title": "שעות שקט / Quiet hours",
         "type": "object",
         "properties": {
-          "enabled": { "title": "להפעיל שעות שקט / Enable", "type": "boolean", "default": false },
-          "start": { "title": "מ‑ / From", "type": "string", "default": "23:00", "pattern": "^\\d{1,2}:\\d{2}$" },
-          "end": { "title": "עד / Until", "type": "string", "default": "07:00", "pattern": "^\\d{1,2}:\\d{2}$" }
+          "enabled": {
+            "title": "להפעיל שעות שקט / Enable",
+            "type": "boolean",
+            "default": false
+          },
+          "start": {
+            "title": "מ‑ / From",
+            "type": "string",
+            "default": "23:00",
+            "pattern": "^\\d{1,2}:\\d{2}$"
+          },
+          "end": {
+            "title": "עד / Until",
+            "type": "string",
+            "default": "07:00",
+            "pattern": "^\\d{1,2}:\\d{2}$"
+          }
         }
       },
       "masterSwitch": {
@@ -193,13 +237,24 @@
         "provider",
         {
           "type": "section",
-          "condition": { "functionBody": "return !model.provider || model.provider === 'greenapi';" },
-          "items": ["greenApi.idInstance", "greenApi.apiToken", "greenApi.apiUrl"]
+          "condition": {
+            "functionBody": "return !model.provider || model.provider === 'greenapi';"
+          },
+          "items": [
+            "greenApi.idInstance",
+            "greenApi.apiToken",
+            "greenApi.apiUrl"
+          ]
         },
         {
           "type": "section",
-          "condition": { "functionBody": "return model.provider === 'callmebot';" },
-          "items": ["callMeBot.phone", "callMeBot.apiKey"]
+          "condition": {
+            "functionBody": "return model.provider === 'callmebot';"
+          },
+          "items": [
+            "callMeBot.phone",
+            "callMeBot.apiKey"
+          ]
         }
       ]
     },
@@ -208,7 +263,12 @@
       "title": "2. לאן לשלוח / Destination",
       "expandable": true,
       "expanded": true,
-      "items": ["defaultTarget.groupName", "defaultTarget.chatId", "defaultTarget.phone", "logGroups"]
+      "items": [
+        "defaultTarget.groupName",
+        "defaultTarget.chatId",
+        "defaultTarget.phone",
+        "logGroups"
+      ]
     },
     {
       "type": "fieldset",
@@ -231,7 +291,13 @@
               "title": "מתקדם / Advanced",
               "expandable": true,
               "expanded": false,
-              "items": ["messages[].groupName", "messages[].chatId", "messages[].cooldownSeconds", "messages[].noPrefix", "messages[].id"]
+              "items": [
+                "messages[].groupName",
+                "messages[].chatId",
+                "messages[].cooldownSeconds",
+                "messages[].noPrefix",
+                "messages[].id"
+              ]
             }
           ]
         }
@@ -239,7 +305,16 @@
     },
     {
       "type": "fieldset",
-      "title": "4. הגדרות נוספות / More settings",
+      "title": "4. חבילות הודעות / Message packs",
+      "expandable": true,
+      "expanded": false,
+      "items": [
+        "securityPack"
+      ]
+    },
+    {
+      "type": "fieldset",
+      "title": "5. הגדרות נוספות / More settings",
       "expandable": true,
       "expanded": false,
       "items": [

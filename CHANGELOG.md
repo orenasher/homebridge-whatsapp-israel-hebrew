@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 — 2026-12-08
+
+### What's new
+- 🛡️ **Security alerts pack**: one tick in the settings ("4. Message packs") adds 9 "WhatsApp אבטחה" switches for the security sensors of homebridge-linksys-velop: router spoofing, trap port, router settings changed, rogue DHCP server, SSH logins, Homebridge UI logins, unknown device, router firmware update and dangerous website. The serious ones are urgent, so they arrive during quiet hours too.
+- Your existing switches are never changed or re-created, so all automations keep working.
+- **More than 95 messages?** HomeKit allows only about 100 switches in one accessory. New switches now go to a second "הודעות וואטסאפ 2" accessory, and existing switches stay where they are.
+
+### מה חדש
+- 🛡️ **חבילת הודעות אבטחה**: סימון אחד בהגדרות ("4. חבילות הודעות") מוסיף 9 מתגי "WhatsApp אבטחה" לחיישני האבטחה של homebridge-linksys-velop: מתחזה לראוטר, פורט מלכודת, הגדרות ראוטר שונו, שרת DHCP זר, כניסות SSH, כניסות Homebridge UI, מכשיר לא מוכר, עדכון קושחה לראוטר ואתר מסוכן. ההודעות החמורות דחופות, ולכן מגיעות גם בשעות השקט.
+- המתגים הקיימים לא משתנים ולא נוצרים מחדש, כך שכל האוטומציות ממשיכות לעבוד.
+- **יותר מ‑95 הודעות?** HomeKit מאפשר רק כ‑100 מתגים באביזר אחד. מתגים חדשים עוברים עכשיו לאביזר שני, "הודעות וואטסאפ 2", והמתגים הקיימים נשארים במקומם.
+
+
 ## 1.1.2 — 2026-12-02
 
 ### מה חדש
