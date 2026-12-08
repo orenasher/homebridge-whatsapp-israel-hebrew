@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.1 — 2026-12-08
+
+### What's new
+- 🛡️ The security pack is now the **"Network security alerts pack"**, for any router. Use it with any security sensor or plugin in Apple Home. homebridge-linksys-velop is now given as an example, not as a requirement.
+- The "router spoofing" message no longer mentions Linksys.
+- Your switches and automations stay the same.
+
+### מה חדש
+- 🛡️ חבילת האבטחה נקראת עכשיו **"חבילת הודעות אבטחת רשת"** ומתאימה לכל ראוטר. אפשר להפעיל אותה מכל חיישן או פלאגין אבטחה ב‑Apple Home. ‏homebridge-linksys-velop מופיע עכשיו כדוגמה, ולא כדרישה.
+- הודעת "מתחזה לראוטר" כבר לא מזכירה את Linksys.
+- המתגים והאוטומציות נשארים כמו שהם.
+
 ## 1.2.0 — 2026-12-08
 
 ### What's new

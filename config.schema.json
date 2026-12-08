@@ -145,10 +145,10 @@
         }
       },
       "securityPack": {
-        "title": "חבילת הודעות אבטחה (9 מתגים, ל‑Linksys) / Security alerts pack (9 switches, for Linksys)",
+        "title": "Network security alerts pack (9 switches) / חבילת הודעות אבטחת רשת (9 מתגים)",
         "type": "boolean",
         "default": false,
-        "description": "מוסיפה 9 מתגי 'WhatsApp אבטחה' לחיישני האבטחה של homebridge-linksys-velop. לא משנה מתגים קיימים. / Adds 9 'WhatsApp אבטחה' switches for the homebridge-linksys-velop security sensors. Existing switches are not changed."
+        "description": "Adds 9 'WhatsApp אבטחה' switches (router spoofing, trap port, router settings changed, rogue DHCP, SSH and Homebridge UI logins, unknown device, router firmware, dangerous website). Turn them on from any security sensor in Apple Home, for example the sensors of homebridge-linksys-velop. Existing switches are not changed. / מוסיפה 9 מתגי 'WhatsApp אבטחה'. מפעילים אותם מכל חיישן אבטחה ב‑Apple Home, למשל החיישנים של homebridge-linksys-velop. מתגים קיימים לא משתנים."
       },
       "prefix": {
         "title": "קידומת לכל הודעה (לא חובה) / Prefix for every message (optional)",

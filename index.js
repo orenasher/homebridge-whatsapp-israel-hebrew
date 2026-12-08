@@ -21,11 +21,12 @@ module.exports = (api) => {
 
 // ---------- built-in message packs ----------
 
-// Security alerts, made for the sensors of homebridge-linksys-velop. Ids are fixed so the
-// switches (and the automations on them) stay the same across updates.
+// Network security alerts. Works with any plugin or sensor that can turn a switch on from an
+// Apple Home automation (for example the security sensors of homebridge-linksys-velop).
+// Ids are fixed so the switches (and the automations on them) stay the same across updates.
 const SECURITY_PACK = [
   { id: 'security:router-spoof', name: 'WhatsApp אבטחה מתחזה לראוטר', urgent: true, cooldownSeconds: 600,
-    text: "🚨 אזהרת אבטחה: מכשיר מתחזה לראוטר. ייתכן שמישהו מאזין לתעבורה ברשת. בדוק את 'התראות אבטחה' בהגדרות הפלאגין של Linksys." },
+    text: '🚨 אזהרת אבטחה: מכשיר מתחזה לראוטר. ייתכן שמישהו מאזין לתעבורה ברשת. בדקו את התראות האבטחה של הראוטר.' },
   { id: 'security:trap-port', name: 'WhatsApp אבטחה פורט מלכודת', urgent: true, cooldownSeconds: 600,
     text: '🚨 אזהרת אבטחה: מכשיר ברשת ניסה פורט מלכודת. מישהו סורק את הרשת ומחפש פרצה.' },
   { id: 'security:router-settings', name: 'WhatsApp אבטחה הגדרות ראוטר שונו', urgent: true, cooldownSeconds: 600,
