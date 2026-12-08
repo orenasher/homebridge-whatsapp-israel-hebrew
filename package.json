@@ -1,8 +1,8 @@
 {
   "name": "homebridge-whatsapp-israel-hebrew",
   "displayName": "WhatsApp Israel Hebrew",
-  "version": "1.2.1",
-  "description": "Send WhatsApp messages in Hebrew to a group or phone from Apple Home automations — one switch per message. שליחת הודעות וואטסאפ בעברית לקבוצה מתוך אוטומציות של Apple Home.",
+  "version": "1.3.0",
+  "description": "Send WhatsApp messages in Hebrew to a group or phone from Apple Home automations \u2014 one switch per message. \u05e9\u05dc\u05d9\u05d7\u05ea \u05d4\u05d5\u05d3\u05e2\u05d5\u05ea \u05d5\u05d5\u05d0\u05d8\u05e1\u05d0\u05e4 \u05d1\u05e2\u05d1\u05e8\u05d9\u05ea \u05dc\u05e7\u05d1\u05d5\u05e6\u05d4 \u05de\u05ea\u05d5\u05da \u05d0\u05d5\u05d8\u05d5\u05de\u05e6\u05d9\u05d5\u05ea \u05e9\u05dc Apple Home.",
   "main": "index.js",
   "license": "MIT",
   "author": "Oren Asher",
@@ -36,11 +36,15 @@
   "files": [
     "index.js",
     "config.schema.json",
+    "homebridge-ui",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
   ],
   "scripts": {
     "test": "node test/test.js"
+  },
+  "dependencies": {
+    "@homebridge/plugin-ui-utils": "^2.0.0"
   }
 }

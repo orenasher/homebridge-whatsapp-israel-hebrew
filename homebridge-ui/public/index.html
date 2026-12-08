@@ -1,0 +1,584 @@
+<style>
+  .wa { --g: #25d366; --teal: #128c7e; --dark: #075e54; --bubble: #dcf8c6; --bad: #e5484d; --warn: #f5a524;
+        --line: rgba(128, 128, 128, 0.25); --soft: rgba(128, 128, 128, 0.07); font-size: 0.95rem; }
+  .wa * { box-sizing: border-box; }
+  .wa .wa-head { background: var(--dark); color: #fff; border-radius: 16px; padding: 1rem 1.1rem; display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .wa .wa-logo { width: 46px; height: 46px; border-radius: 50%; background: var(--g); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
+  .wa .wa-head h2 { font-size: 1.25rem; font-weight: 800; margin: 0; color: #fff; }
+  .wa .wa-head small { display: block; opacity: 0.85; font-size: 0.82rem; }
+  .wa .wa-head .wa-grow { flex: 1 1 12rem; }
+  .wa .wa-lang { display: flex; background: rgba(255, 255, 255, 0.15); border-radius: 999px; padding: 3px; }
+  .wa .wa-lang button { border: 0; background: transparent; color: #fff; border-radius: 999px; padding: 0.25rem 0.85rem; font-size: 0.85rem; font-weight: 600; }
+  .wa .wa-lang button[aria-pressed="true"] { background: #fff; color: var(--dark); }
+  .wa .wa-progress { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+  .wa .wa-pstep { border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem 0.7rem; display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.88rem; }
+  .wa .wa-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: 0.8rem; color: transparent; }
+  .wa .done .wa-check { background: var(--g); border-color: var(--g); color: #fff; }
+  .wa .wa-card { border: 1px solid var(--line); border-radius: 16px; padding: 1rem 1.1rem; margin-bottom: 1rem; background: var(--soft); }
+  .wa .wa-card > h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 0.75rem; display: flex; align-items: center; gap: 0.55rem; }
+  .wa .wa-num { width: 26px; height: 26px; border-radius: 50%; background: var(--teal); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 0.85rem; flex: 0 0 auto; }
+  .wa .wa-card.done > h3 .wa-num { background: var(--g); }
+  .wa .wa-hint { font-size: 0.85rem; opacity: 0.75; margin: 0.15rem 0 0.6rem; }
+  .wa .wa-field { margin-bottom: 0.8rem; }
+  .wa .wa-field > label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+  .wa .form-control { display: block; width: 100%; padding: 0.45rem 0.7rem; font-size: 0.95rem; }
+  .wa .form-control { background-color: rgba(128, 128, 128, 0.12); color: inherit; border: 1px solid var(--line); border-radius: 10px; }
+  .wa .form-control:focus { background-color: rgba(128, 128, 128, 0.18); color: inherit; border-color: var(--g); box-shadow: 0 0 0 2px rgba(37, 211, 102, 0.3); }
+  .wa .form-control::placeholder { color: inherit; opacity: 0.45; }
+  .wa .wa-ltr { direction: ltr; unicode-bidi: isolate; }
+  .wa .wa-btn { border: 0; border-radius: 999px; padding: 0.45rem 1rem; font-weight: 700; background: var(--g); color: #073b2c; cursor: pointer; }
+  .wa .wa-btn.ghost { background: transparent; color: inherit; border: 1px solid var(--line); font-weight: 600; }
+  .wa .wa-btn.danger { background: transparent; color: var(--bad); border: 1px solid var(--bad); font-weight: 600; }
+  .wa .wa-btn:disabled { opacity: 0.5; cursor: default; }
+  .wa .wa-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .wa .wa-row > .form-control { flex: 1 1 11rem; width: auto; }
+  .wa .wa-seg { display: inline-flex; background: rgba(128, 128, 128, 0.15); border-radius: 12px; padding: 3px; margin-bottom: 0.8rem; flex-wrap: wrap; }
+  .wa .wa-seg button { border: 0; background: transparent; color: inherit; border-radius: 9px; padding: 0.4rem 0.9rem; font-weight: 600; }
+  .wa .wa-seg button[aria-pressed="true"] { background: var(--g); color: #073b2c; }
+  /* iPhone-style switch */
+  .wa .wa-tgl { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .wa .wa-tgl:last-child { border-bottom: 0; }
+  .wa .wa-tgl b { display: block; font-weight: 600; }
+  .wa .wa-tgl small { display: block; opacity: 0.7; font-size: 0.8rem; }
+  .wa .wa-ios { position: relative; width: 51px; height: 31px; flex: 0 0 auto; }
+  .wa .wa-ios input { opacity: 0; width: 100%; height: 100%; margin: 0; position: absolute; cursor: pointer; z-index: 1; }
+  .wa .wa-ios span { position: absolute; inset: 0; border-radius: 999px; background: rgba(120, 120, 128, 0.32); transition: background 0.2s; }
+  .wa .wa-ios span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25); transition: transform 0.2s; }
+  .wa .wa-ios input:checked + span { background: var(--g); }
+  .wa .wa-ios input:checked + span::after { transform: translateX(20px); }
+  .wa .wa-ios input:focus-visible + span { box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.45); }
+  .wa .wa-badge { display: inline-flex; align-items: center; gap: 0.3rem; border-radius: 999px; padding: 0.15rem 0.65rem; font-size: 0.8rem; font-weight: 700; }
+  .wa .wa-badge.ok { background: rgba(37, 211, 102, 0.18); color: var(--teal); }
+  .wa .wa-badge.bad { background: rgba(229, 72, 77, 0.15); color: var(--bad); }
+  .wa .wa-badge.wait { background: rgba(245, 165, 36, 0.18); color: #b97500; }
+  .wa .wa-chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+  .wa .wa-chip { border: 1px solid var(--line); background: transparent; color: inherit; border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.85rem; cursor: pointer; }
+  .wa .wa-chip:hover, .wa .wa-chip[aria-pressed="true"] { border-color: var(--g); background: rgba(37, 211, 102, 0.15); }
+  .wa .wa-msg { border: 1px solid var(--line); border-radius: 14px; margin-bottom: 0.55rem; overflow: hidden; }
+  .wa .wa-msg.off { opacity: 0.6; }
+  .wa .wa-msg-head { display: flex; align-items: center; gap: 0.7rem; padding: 0.55rem 0.75rem; }
+  .wa .wa-msg-main { flex: 1 1 auto; min-width: 0; cursor: pointer; border: 0; background: transparent; color: inherit; text-align: start; padding: 0; }
+  .wa .wa-msg-main b { display: block; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .wa .wa-bubble { display: inline-block; max-width: 100%; background: var(--bubble); color: #111b21; border-radius: 10px 10px 10px 2px; padding: 0.3rem 0.6rem; font-size: 0.85rem; margin-top: 0.2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  [dir="rtl"] .wa .wa-bubble { border-radius: 10px 10px 2px 10px; }
+  .wa .wa-bubble.full { white-space: pre-wrap; }
+  .wa .wa-msg-body { padding: 0.2rem 0.85rem 0.8rem; border-top: 1px solid var(--line); background: rgba(128, 128, 128, 0.05); }
+  .wa .wa-urgent { color: var(--bad); font-size: 0.75rem; font-weight: 700; margin-inline-start: 0.35rem; }
+  .wa .wa-chev { transition: transform 0.2s; opacity: 0.6; }
+  .wa .open .wa-chev { transform: rotate(180deg); }
+  .wa .wa-chat { background: #ece5dd; border-radius: 12px; padding: 0.7rem; margin-top: 0.4rem; }
+  .wa .wa-chat .wa-bubble { white-space: pre-wrap; box-shadow: 0 1px 1px rgba(0, 0, 0, 0.12); }
+  .wa details.wa-guide > summary { cursor: pointer; font-weight: 800; font-size: 1.05rem; list-style: none; display: flex; align-items: center; gap: 0.5rem; }
+  .wa details.wa-guide > summary::-webkit-details-marker { display: none; }
+  .wa ol.wa-steps { padding-inline-start: 0; list-style: none; counter-reset: s; margin: 0.8rem 0 0; }
+  .wa ol.wa-steps > li { counter-increment: s; position: relative; padding-inline-start: 2.4rem; margin-bottom: 0.85rem; }
+  .wa ol.wa-steps > li::before { content: counter(s); position: absolute; inset-inline-start: 0; top: 0; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+  .wa ol.wa-steps b { display: block; }
+  .wa a { color: var(--teal); font-weight: 600; }
+  .wa .wa-tip { border-inline-start: 4px solid var(--g); background: rgba(37, 211, 102, 0.1); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.88rem; margin: 0.5rem 0; }
+  .wa .wa-warn { border-inline-start: 4px solid var(--warn); background: rgba(245, 165, 36, 0.12); border-radius: 8px; padding: 0.55rem 0.75rem; font-size: 0.88rem; margin: 0.5rem 0; }
+  .wa .wa-save { position: sticky; top: 0; z-index: 5; background: var(--g); color: #073b2c; border-radius: 12px; padding: 0.55rem 0.9rem; font-weight: 700; margin-bottom: 1rem; display: none; }
+  .wa .wa-pack { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.4rem; margin-top: 0.5rem; }
+  .wa .wa-pack div { font-size: 0.85rem; border: 1px solid var(--line); border-radius: 10px; padding: 0.35rem 0.6rem; }
+  .wa .wa-new ul { margin: 0.2rem 0 0.5rem; padding-inline-start: 1.2em; }
+  .wa .wa-new li { margin-bottom: 0.25rem; font-size: 0.88rem; }
+  .wa .wa-foot { text-align: center; font-size: 0.85rem; opacity: 0.8; margin: 1.2rem 0 0.5rem; }
+  [dir="rtl"] .wa { text-align: right; }
+</style>
+
+<div class="wa" id="wa">
+  <div class="wa-head">
+    <div class="wa-logo" aria-hidden="true">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.8 7L4 20.5l1.5-4.9A8 8 0 1 1 21 12z"></path><path d="M9 11.5h6M9 14.5h4"></path></svg>
+    </div>
+    <div class="wa-grow"><h2>WhatsApp Israel Hebrew</h2><small data-t="subtitle"></small></div>
+    <div class="wa-lang" role="group" aria-label="Language">
+      <button type="button" data-lang="he">עברית</button>
+      <button type="button" data-lang="en">English</button>
+    </div>
+  </div>
+
+  <div class="wa-save" id="wa-save" data-t="unsaved"></div>
+
+  <div class="wa-progress" id="wa-progress"></div>
+
+  <div class="wa-card">
+    <details class="wa-guide" id="wa-guide">
+      <summary><span aria-hidden="true">📖</span><span data-t="guide.title"></span></summary>
+      <div id="wa-guide-body"></div>
+    </details>
+  </div>
+
+  <div class="wa-card" id="c-conn">
+    <h3><span class="wa-num">1</span><span data-t="conn.title"></span></h3>
+    <div class="wa-seg" role="group" id="wa-provider">
+      <button type="button" data-p="greenapi" data-t="conn.green"></button>
+      <button type="button" data-p="callmebot" data-t="conn.cmb"></button>
+    </div>
+    <div id="wa-green">
+      <p class="wa-hint" data-t="conn.greenHint"></p>
+      <div class="wa-field"><label for="f-id">idInstance</label><input id="f-id" class="form-control wa-ltr" inputmode="numeric" placeholder="7107123456"></div>
+      <div class="wa-field"><label for="f-token">apiTokenInstance</label><input id="f-token" class="form-control wa-ltr" type="password" autocomplete="off"></div>
+      <div class="wa-field"><label for="f-url">apiUrl</label><input id="f-url" class="form-control wa-ltr" placeholder="https://7107.api.greenapi.com"></div>
+    </div>
+    <div id="wa-cmb">
+      <p class="wa-hint" data-t="conn.cmbHint"></p>
+      <div class="wa-field"><label for="f-phone" data-t="conn.phone"></label><input id="f-phone" class="form-control wa-ltr" inputmode="tel" placeholder="0541234567"></div>
+      <div class="wa-field"><label for="f-key">API key</label><input id="f-key" class="form-control wa-ltr" type="password" autocomplete="off"></div>
+    </div>
+    <div class="wa-row"><button type="button" class="wa-btn" id="b-check" data-t="conn.check"></button><span id="r-check"></span></div>
+  </div>
+
+  <div class="wa-card" id="c-dest">
+    <h3><span class="wa-num">2</span><span data-t="dest.title"></span></h3>
+    <div class="wa-field">
+      <label for="f-group" data-t="dest.group"></label>
+      <div class="wa-row"><input id="f-group" class="form-control" placeholder="התראות הבית"><button type="button" class="wa-btn ghost" id="b-groups" data-t="dest.load"></button></div>
+      <div class="wa-chips" id="wa-groups"></div>
+      <p class="wa-hint" id="r-groups"></p>
+    </div>
+    <details><summary class="wa-hint" data-t="dest.more"></summary>
+      <div class="wa-field"><label for="f-chat" data-t="dest.chat"></label><input id="f-chat" class="form-control wa-ltr" placeholder="120363012345678901@g.us"></div>
+      <div class="wa-field"><label for="f-dphone" data-t="dest.phone"></label><input id="f-dphone" class="form-control wa-ltr" inputmode="tel" placeholder="0541234567"></div>
+    </details>
+    <div class="wa-row" style="margin-top: 0.4rem"><button type="button" class="wa-btn" id="b-test" data-t="dest.test"></button><span id="r-test"></span></div>
+  </div>
+
+  <div class="wa-card" id="c-msgs">
+    <h3><span class="wa-num">3</span><span data-t="msgs.title"></span><span class="wa-badge ok" id="wa-count"></span></h3>
+    <p class="wa-hint" data-t="msgs.hint"></p>
+    <div class="wa-row" style="margin-bottom: 0.7rem"><input id="f-search" class="form-control" type="search"><button type="button" class="wa-btn" id="b-add" data-t="msgs.add"></button></div>
+    <div id="wa-list"></div>
+  </div>
+
+  <div class="wa-card" id="c-pack">
+    <h3><span class="wa-num">4</span><span data-t="pack.title"></span></h3>
+    <div id="wa-pack-toggle"></div>
+    <p class="wa-hint" id="wa-pack-hint"></p>
+    <div class="wa-pack" id="wa-pack"></div>
+  </div>
+
+  <div class="wa-card" id="c-more">
+    <h3><span class="wa-num">5</span><span data-t="more.title"></span></h3>
+    <div class="wa-row">
+      <div class="wa-field" style="flex: 1 1 10rem"><label for="f-prefix" data-t="more.prefix"></label><input id="f-prefix" class="form-control" placeholder="🏠 "></div>
+      <div class="wa-field" style="flex: 1 1 10rem"><label for="f-home" data-t="more.home"></label><input id="f-home" class="form-control" placeholder="הבית"></div>
+      <div class="wa-field" style="flex: 1 1 8rem"><label for="f-cool" data-t="more.cool"></label><input id="f-cool" class="form-control wa-ltr" type="number" min="0" placeholder="30"></div>
+    </div>
+    <div id="wa-more"></div>
+  </div>
+
+  <div class="wa-card wa-new" id="c-new" style="display: none">
+    <h3><span aria-hidden="true">✨</span><span data-t="new.title"></span></h3>
+    <div id="wa-new"></div>
+  </div>
+
+  <p class="wa-foot"><span data-t="foot"></span> <a href="https://paypal.me/orenasher" target="_blank" rel="noopener">❤️ PayPal</a> · <a href="https://github.com/orenasher/homebridge-whatsapp-israel-hebrew#readme" target="_blank" rel="noopener" data-t="foot.guide"></a></p>
+</div>
+
+<script>
+  (() => {
+    const L = {
+      he: {
+        subtitle: 'הודעות וואטסאפ בעברית מתוך Apple Home',
+        unsaved: '💾 יש שינויים. לחצו "Save" למטה כדי לשמור, ואז Restart.',
+        'p.conn': 'חיבור לוואטסאפ', 'p.dest': 'יעד ההודעות', 'p.msgs': 'הודעות', 'p.test': 'הודעת בדיקה',
+        'guide.title': 'מדריך התקנה מהיר (5 דקות)',
+        'conn.title': 'חיבור לוואטסאפ', 'conn.green': 'Green API · קבוצות (מומלץ)', 'conn.cmb': 'CallMeBot · רק לטלפון שלי',
+        'conn.greenHint': 'את 3 הערכים מעתיקים מהמסך של המופע ב‑console.green-api.com, עם כפתור ההעתקה.',
+        'conn.cmbHint': 'שולח רק לטלפון שלכם, בלי קבוצות. את ה‑API key מקבלים מ‑CallMeBot.',
+        'conn.phone': 'מספר הטלפון שלכם', 'conn.check': 'בדיקת חיבור',
+        'conn.ok': '✓ מחובר', 'conn.notAuth': 'הוואטסאפ לא מקושר. קשרו אותו מחדש ב‑Green API (שלב 2 במדריך).',
+        'conn.missing': 'חסרים פרטים. מלאו את כל השדות.', 'conn.badToken': 'idInstance או apiTokenInstance לא נכונים. העתיקו אותם שוב.',
+        'conn.unreach': 'אין חיבור ל‑Green API. בדקו את apiUrl ואת האינטרנט.', 'conn.cmbOk': '✓ הפרטים מולאו',
+        'dest.title': 'לאן לשלוח', 'dest.group': 'שם קבוצת הוואטסאפ, בדיוק כמו באפליקציה', 'dest.load': 'הצג את הקבוצות שלי',
+        'dest.pick': 'לחצו על קבוצה כדי לבחור אותה:', 'dest.none': 'לא נמצאו קבוצות. ודאו שהמספר המחובר חבר בקבוצה.',
+        'dest.more': 'אפשרויות נוספות (מזהה קבוצה או טלפון)', 'dest.chat': 'או מזהה קבוצה', 'dest.phone': 'או מספר טלפון',
+        'dest.test': 'שלח הודעת בדיקה', 'dest.sent': '✓ נשלחה. בדקו את הקבוצה בוואטסאפ', 'dest.noGroup': 'הקבוצה לא נמצאה. השתמשו ב"הצג את הקבוצות שלי".',
+        'dest.failed': 'השליחה נכשלה: {msg}',
+        'msgs.title': 'ההודעות שלי', 'msgs.hint': 'כל הודעה היא מתג באפליקציית הבית. מדליקים אותו באוטומציה, וההודעה נשלחת.',
+        'msgs.add': '+ הודעה חדשה', 'msgs.search': 'חיפוש הודעה…', 'msgs.count': '{n} הודעות',
+        'msgs.newName': 'WhatsApp הודעה חדשה', 'msgs.newText': '🏠 הודעה חדשה ({time})',
+        'm.name': 'שם המתג ב‑Apple Home', 'm.text': 'טקסט ההודעה', 'm.preview': 'כך זה ייראה בוואטסאפ:',
+        'm.enabled': 'פעילה', 'm.enabledD': 'כבוי = ההודעה לא תישלח, והמתג נשאר.',
+        'm.urgent': 'דחופה', 'm.urgentD': 'נשלחת גם בשעות השקט.', 'm.noPrefix': 'בלי הקידומת', 'm.noPrefixD': 'לא להוסיף את הקידומת להודעה הזו.',
+        'm.cool': 'לא לשלוח שוב תוך (שניות)', 'm.group': 'קבוצה אחרת להודעה הזו', 'm.chat': 'מזהה צ\'אט אחר',
+        'm.id': 'מזהה קבוע', 'm.idD': '🔒 שומר על המתג ועל האוטומציות גם כשמשנים את השם. אל תשנו אותו.',
+        'm.adv': 'הגדרות מתקדמות', 'm.send': 'שלח עכשיו לבדיקה', 'm.del': 'מחק', 'm.delQ': 'למחוק את "{name}"? המתג והאוטומציות שלו יימחקו מאפליקציית הבית.',
+        'm.vars': 'הוספה לטקסט:', 'm.urgentTag': 'דחופה',
+        'pack.title': 'חבילות הודעות', 'pack.sec': 'חבילת הודעות אבטחת רשת (9 מתגים)',
+        'pack.secD': 'מתגי "WhatsApp אבטחה" לחיישני אבטחה. מתגים קיימים לא משתנים.',
+        'pack.hint': 'מפעילים אותם מכל חיישן אבטחה ב‑Apple Home. דוגמה: הפלאגין ',
+        'more.title': 'הגדרות נוספות', 'more.prefix': 'קידומת לכל הודעה', 'more.home': 'שם הבית ({home})', 'more.cool': 'זמן המתנה (שניות)',
+        'more.quiet': 'שעות שקט', 'more.quietD': 'בשעות האלה נשלחות רק הודעות דחופות.', 'more.from': 'מ‑', 'more.to': 'עד',
+        'more.master': 'מתג ראשי להשתקת הכול', 'more.masterD': 'מתג אחד באפליקציית הבית שמשתיק את כל ההודעות.', 'more.masterName': 'שם המתג הראשי',
+        'more.groupAcc': 'כל המתגים באביזר אחד', 'more.groupAccD': 'מומלץ. פחות עומס באפליקציית הבית.', 'more.groupName': 'שם האביזר',
+        'more.testStart': 'הודעת בדיקה בכל הפעלה', 'more.testStartD': 'שולח "מחובר ועובד" כש‑Homebridge עולה.',
+        'more.logGroups': 'להציג בלוג את רשימת הקבוצות', 'more.logGroupsD': 'עוזר למצוא את השם המדויק של הקבוצה.',
+        'more.debug': 'לוג מפורט', 'more.debugD': 'רק לפתרון תקלות.',
+        'new.title': 'מה חדש', foot: 'נהנים מהפלאגין?', 'foot.guide': 'המדריך המלא ב‑GitHub',
+      },
+      en: {
+        subtitle: 'Hebrew WhatsApp messages from Apple Home',
+        unsaved: '💾 You have changes. Press "Save" below to keep them, then Restart.',
+        'p.conn': 'WhatsApp connection', 'p.dest': 'Destination', 'p.msgs': 'Messages', 'p.test': 'Test message',
+        'guide.title': 'Quick setup guide (5 minutes)',
+        'conn.title': 'WhatsApp connection', 'conn.green': 'Green API · groups (recommended)', 'conn.cmb': 'CallMeBot · my phone only',
+        'conn.greenHint': 'Copy the 3 values from your instance page at console.green-api.com with the copy buttons.',
+        'conn.cmbHint': 'Sends only to your own phone, no groups. Get the API key from CallMeBot.',
+        'conn.phone': 'Your phone number', 'conn.check': 'Check connection',
+        'conn.ok': '✓ Connected', 'conn.notAuth': 'WhatsApp is not linked. Link it again in Green API (guide step 2).',
+        'conn.missing': 'Some details are missing. Fill in all fields.', 'conn.badToken': 'idInstance or apiTokenInstance is wrong. Copy them again.',
+        'conn.unreach': 'Cannot reach Green API. Check apiUrl and the internet.', 'conn.cmbOk': '✓ Details filled in',
+        'dest.title': 'Where to send', 'dest.group': 'WhatsApp group name, exactly as in the app', 'dest.load': 'Show my groups',
+        'dest.pick': 'Tap a group to choose it:', 'dest.none': 'No groups found. Make sure the linked number is in the group.',
+        'dest.more': 'More options (group ID or phone)', 'dest.chat': 'Or group ID', 'dest.phone': 'Or phone number',
+        'dest.test': 'Send a test message', 'dest.sent': '✓ Sent. Check the group in WhatsApp', 'dest.noGroup': 'Group not found. Use "Show my groups".',
+        'dest.failed': 'Sending failed: {msg}',
+        'msgs.title': 'My messages', 'msgs.hint': 'Each message is a switch in the Home app. Turn it on from an automation and the message is sent.',
+        'msgs.add': '+ New message', 'msgs.search': 'Search messages…', 'msgs.count': '{n} messages',
+        'msgs.newName': 'WhatsApp new message', 'msgs.newText': '🏠 New message ({time})',
+        'm.name': 'Switch name in Apple Home', 'm.text': 'Message text', 'm.preview': 'How it will look in WhatsApp:',
+        'm.enabled': 'Enabled', 'm.enabledD': 'Off = not sent, the switch stays.',
+        'm.urgent': 'Urgent', 'm.urgentD': 'Sent during quiet hours too.', 'm.noPrefix': 'No prefix', 'm.noPrefixD': "Don't add the prefix to this message.",
+        'm.cool': "Don't resend within (seconds)", 'm.group': 'Different group for this message', 'm.chat': 'Different chat ID',
+        'm.id': 'Stable ID', 'm.idD': "🔒 Keeps the switch and its automations when you rename it. Don't change it.",
+        'm.adv': 'Advanced', 'm.send': 'Send now to test', 'm.del': 'Delete', 'm.delQ': 'Delete "{name}"? Its switch and automations will be removed from the Home app.',
+        'm.vars': 'Insert:', 'm.urgentTag': 'urgent',
+        'pack.title': 'Message packs', 'pack.sec': 'Network security alerts pack (9 switches)',
+        'pack.secD': '"WhatsApp אבטחה" switches for security sensors. Existing switches are not changed.',
+        'pack.hint': 'Turn them on from any security sensor in Apple Home. Example: the plugin ',
+        'more.title': 'More settings', 'more.prefix': 'Prefix for every message', 'more.home': 'Home name ({home})', 'more.cool': 'Cooldown (seconds)',
+        'more.quiet': 'Quiet hours', 'more.quietD': 'Only urgent messages are sent during these hours.', 'more.from': 'From', 'more.to': 'Until',
+        'more.master': 'Master switch to mute everything', 'more.masterD': 'One switch in the Home app that mutes all messages.', 'more.masterName': 'Master switch name',
+        'more.groupAcc': 'All switches in one accessory', 'more.groupAccD': 'Recommended. Keeps the Home app tidy.', 'more.groupName': 'Accessory name',
+        'more.testStart': 'Test message on every start', 'more.testStartD': 'Sends "connected and working" when Homebridge starts.',
+        'more.logGroups': 'Log my group list', 'more.logGroupsD': 'Helps you find the exact group name.',
+        'more.debug': 'Debug log', 'more.debugD': 'Only for troubleshooting.',
+        'new.title': "What's new", foot: 'Enjoying the plugin?', 'foot.guide': 'Full guide on GitHub',
+      },
+    };
+
+    const GUIDE = {
+      he: [
+        ['📱 מספר נפרד לבית (מומלץ)', 'וואטסאפ לא מצלצל על הודעות ששלחתם בעצמכם. מתקינים <a href="https://apps.apple.com/app/whatsapp-business/id1386412706" target="_blank" rel="noopener">WhatsApp Business לאייפון</a> או <a href="https://play.google.com/store/apps/details?id=com.whatsapp.w4b" target="_blank" rel="noopener">לאנדרואיד</a> על סים שני, כדי שכולם יקבלו צלצול.'],
+        ['🟢 חשבון Green API חינמי', 'נרשמים ב‑<a href="https://console.green-api.com" target="_blank" rel="noopener">console.green-api.com</a> ← "צור וואטסאפ" ← תוכנית <b>Developer</b> (חינם, עד 3 צ\'אטים בחודש).'],
+        ['🔗 מקשרים את הוואטסאפ', 'במסך המופע: "לקשר באמצעות מספר הטלפון" ← מקלידים את המספר בלי 0 (למשל <span class="wa-ltr">972541234567</span>) ← בוואטסאפ: הגדרות ← מכשירים מקושרים ← "קישור באמצעות מספר טלפון במקום" ← מקלידים את הקוד. הסטטוס צריך להיות "מחובר".'],
+        ['👨‍👩‍👧 קבוצה', 'יוצרים קבוצה, למשל "התראות הבית", ומצרפים את מספר הבית ואת בני המשפחה.'],
+        ['⚙️ ממלאים כאן', 'מדביקים את 3 הערכים בשלב 1 ולוחצים "בדיקת חיבור" ← בשלב 2 לוחצים "הצג את הקבוצות שלי" ובוחרים ← "שלח הודעת בדיקה" ← Save ← Restart.'],
+        ['🏠 אוטומציה', 'אפליקציית הבית ← אוטומציה ← + ← בוחרים טריגר (למשל "הדלת נפתחת") ← בוחרים את מתג ההודעה ← "הדלק". זהו!'],
+      ],
+      en: [
+        ['📱 A separate home number (recommended)', "WhatsApp doesn't notify you about messages you sent yourself. Install <a href=\"https://apps.apple.com/app/whatsapp-business/id1386412706\" target=\"_blank\" rel=\"noopener\">WhatsApp Business for iPhone</a> or <a href=\"https://play.google.com/store/apps/details?id=com.whatsapp.w4b\" target=\"_blank\" rel=\"noopener\">Android</a> on a second SIM so everyone gets notified."],
+        ['🟢 Free Green API account', 'Sign up at <a href="https://console.green-api.com" target="_blank" rel="noopener">console.green-api.com</a> → "Create instance" → <b>Developer</b> plan (free, up to 3 chats a month).'],
+        ['🔗 Link WhatsApp', 'On the instance page: "Link with phone number" → enter the number without 0 (e.g. <span class="wa-ltr">972541234567</span>) → in WhatsApp: Settings → Linked devices → "Link with phone number instead" → enter the code. The status should be "authorized".'],
+        ['👨‍👩‍👧 Group', 'Create a group (e.g. "Home alerts") and add the home number and your family.'],
+        ['⚙️ Fill in here', 'Paste the 3 values in step 1 and press "Check connection" → in step 2 press "Show my groups" and pick one → "Send a test message" → Save → Restart.'],
+        ['🏠 Automation', 'Home app → Automation → + → pick a trigger (e.g. "the door opens") → pick the message switch → "Turn on". Done!'],
+      ],
+    };
+
+    let cfg, lang = 'en', news = null, groups = null, pack = [], conn = null, testOk = false, openKey = null, search = '';
+    const $ = (id) => document.getElementById(id);
+    const t = (k, v) => String((L[lang] && L[lang][k]) || L.en[k] || k).replace(/\{(\w+)\}/g, (a, x) => (v && v[x] !== undefined ? v[x] : a));
+    const obj = (k) => (cfg[k] = cfg[k] || {});
+    const keyOf = (m) => String(m.id || m.name || '');
+
+    function el(tag, attrs, ...kids) {
+      const e = document.createElement(tag);
+      for (const [k, v] of Object.entries(attrs || {})) {
+        if (v === undefined || v === null || v === false) continue;
+        if (k === 'class') e.className = v; else if (k === 'text') e.textContent = v;
+        else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+      }
+      for (const c of kids.flat()) if (c != null) e.append(c);
+      return e;
+    }
+
+    // Bold (**x**) from the changelog, safely, without HTML
+    function rich(s) {
+      const span = el('span');
+      String(s).split('**').forEach((part, i) => span.append(i % 2 ? el('b', { text: part }) : document.createTextNode(part)));
+      return span;
+    }
+
+    function ios(checked, onChange, label) {
+      const input = el('input', { type: 'checkbox', role: 'switch', 'aria-label': label });
+      input.checked = !!checked;
+      input.addEventListener('change', () => onChange(input.checked));
+      return el('span', { class: 'wa-ios' }, input, el('span'));
+    }
+    function toggle(title, desc, checked, onChange) {
+      const row = el('label', { class: 'wa-tgl' }, el('span', {}, el('b', { text: title }), desc ? el('small', { text: desc }) : null));
+      row.append(ios(checked, onChange, title));
+      return row;
+    }
+
+    let saveTimer;
+    function save(now) {
+      $('wa-save').style.display = 'block';
+      clearTimeout(saveTimer);
+      const go = () => homebridge.updatePluginConfig([cfg]).catch((e) => homebridge.toast.error(String(e && e.message || e)));
+      if (now) return go();
+      saveTimer = setTimeout(go, 400);
+    }
+
+    function fill(text) {
+      const d = new Date();
+      const p2 = (n) => String(n).padStart(2, '0');
+      const days = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+      const vars = { time: `${p2(d.getHours())}:${p2(d.getMinutes())}`, date: `${p2(d.getDate())}/${p2(d.getMonth() + 1)}/${d.getFullYear()}`, day: days[d.getDay()], home: cfg.homeName || 'הבית' };
+      return String(text || '').replace(/\{(\w+)\}/g, (a, k) => (vars[k] !== undefined ? vars[k] : a));
+    }
+
+    // ---------- render ----------
+    function renderProgress() {
+      const green = cfg.provider !== 'callmebot';
+      const d = cfg.defaultTarget || {};
+      const steps = [
+        ['p.conn', green ? conn === 'authorized' : !!(cfg.callMeBot && cfg.callMeBot.phone && cfg.callMeBot.apiKey)],
+        ['p.dest', !green || !!(d.groupName || d.chatId || d.phone)],
+        ['p.msgs', (cfg.messages || []).length > 0 || !!cfg.securityPack],
+        ['p.test', testOk],
+      ];
+      $('wa-progress').replaceChildren(...steps.map(([k, ok]) => el('div', { class: 'wa-pstep' + (ok ? ' done' : '') }, el('span', { class: 'wa-check', 'aria-hidden': 'true', text: '✓' }), el('span', { text: t(k) }))));
+      $('c-conn').classList.toggle('done', steps[0][1]);
+      $('c-dest').classList.toggle('done', steps[1][1] && testOk);
+      $('c-msgs').classList.toggle('done', steps[2][1]);
+    }
+
+    function renderGuide() {
+      const ol = el('ol', { class: 'wa-steps' });
+      for (const [title, html] of GUIDE[lang]) {
+        const p = el('span');
+        p.innerHTML = html; // fixed text written in this file, never user input
+        ol.append(el('li', {}, el('b', { text: title }), p));
+      }
+      $('wa-guide-body').replaceChildren(ol);
+    }
+
+    function renderConn() {
+      const green = cfg.provider !== 'callmebot';
+      for (const b of document.querySelectorAll('#wa-provider button')) b.setAttribute('aria-pressed', String((b.dataset.p === 'greenapi') === green));
+      $('wa-green').style.display = green ? '' : 'none';
+      $('wa-cmb').style.display = green ? 'none' : '';
+      const g = cfg.greenApi || {}, c = cfg.callMeBot || {};
+      $('f-id').value = g.idInstance || ''; $('f-token').value = g.apiToken || ''; $('f-url').value = g.apiUrl || '';
+      $('f-phone').value = c.phone || ''; $('f-key').value = c.apiKey || '';
+    }
+
+    function badge(kind, text) { return el('span', { class: 'wa-badge ' + kind, text }); }
+
+    async function check() {
+      const r = $('r-check');
+      r.replaceChildren(badge('wait', '…'));
+      try {
+        const res = await homebridge.request('/check', cfg);
+        conn = res.state;
+        if (res.state === 'authorized') r.replaceChildren(badge('ok', t('conn.ok')));
+        else if (res.state === 'callmebot') r.replaceChildren(badge('ok', t('conn.cmbOk')));
+        else r.replaceChildren(badge('bad', t('conn.notAuth') + ` (${res.state})`));
+      } catch (e) {
+        conn = null;
+        const code = e && (e.code || (e.error && e.error.code));
+        r.replaceChildren(badge('bad', code === 'missing' ? t('conn.missing') : code === 'badToken' ? t('conn.badToken') : t('conn.unreach')));
+      }
+      renderProgress();
+    }
+
+    function renderDest() {
+      const d = cfg.defaultTarget || {};
+      $('f-group').value = d.groupName || ''; $('f-chat').value = d.chatId || ''; $('f-dphone').value = d.phone || '';
+      const box = $('wa-groups');
+      if (!groups) { box.replaceChildren(); $('r-groups').textContent = ''; return; }
+      $('r-groups').textContent = groups.length ? t('dest.pick') : t('dest.none');
+      box.replaceChildren(...groups.map((g) => el('button', {
+        type: 'button', class: 'wa-chip', 'aria-pressed': String(g.name === d.groupName), text: g.name || g.id,
+        onclick: () => { obj('defaultTarget').groupName = g.name; save(); renderDest(); renderProgress(); },
+      })));
+    }
+
+    async function loadGroups() {
+      $('r-groups').textContent = '…';
+      try { groups = (await homebridge.request('/groups', cfg)).groups || []; } catch (e) { groups = null; $('r-groups').textContent = t('conn.unreach'); return; }
+      renderDest();
+    }
+
+    async function sendTest(message, out) {
+      out.replaceChildren(badge('wait', '…'));
+      try {
+        await homebridge.request('/test', { cfg, message });
+        out.replaceChildren(badge('ok', t('dest.sent')));
+        if (!message) { testOk = true; renderProgress(); }
+      } catch (e) {
+        const code = e && (e.code || (e.error && e.error.code));
+        out.replaceChildren(badge('bad', code === 'missing' ? t('conn.missing') : code === 'noGroup' ? t('dest.noGroup') : t('dest.failed', { msg: (e && e.message) || String(e) })));
+      }
+    }
+
+    function field(label, input, hint) {
+      return el('div', { class: 'wa-field' }, el('label', { text: label }), input, hint ? el('p', { class: 'wa-hint', text: hint }) : null);
+    }
+    function input(value, onInput, attrs) {
+      const i = el('input', Object.assign({ class: 'form-control' }, attrs || {}));
+      i.value = value == null ? '' : value;
+      i.addEventListener('input', () => onInput(i.value));
+      return i;
+    }
+
+    function renderMessages() {
+      const list = cfg.messages || (cfg.messages = []);
+      $('wa-count').textContent = t('msgs.count', { n: list.length });
+      $('f-search').placeholder = t('msgs.search');
+      const q = search.trim().toLowerCase();
+      const shown = list.filter((m) => !q || String(m.name).toLowerCase().includes(q) || String(m.text).toLowerCase().includes(q));
+      $('wa-list').replaceChildren(...shown.map((m) => messageRow(m, list)));
+    }
+
+    function messageRow(m, list) {
+      const open = openKey === keyOf(m);
+      const preview = el('span', { class: 'wa-bubble', text: fill((m.noPrefix ? '' : (cfg.prefix || '')) + (m.text || '')) });
+      const head = el('div', { class: 'wa-msg-head' },
+        ios(m.enabled !== false, (v) => { m.enabled = v; save(); box.classList.toggle('off', !v); }, t('m.enabled')),
+        el('button', { type: 'button', class: 'wa-msg-main', 'aria-expanded': String(open), onclick: () => { openKey = open ? null : keyOf(m); renderMessages(); } },
+          el('b', {}, m.name || '—', m.urgent ? el('span', { class: 'wa-urgent', text: '🚨 ' + t('m.urgentTag') }) : null), preview),
+        el('span', { class: 'wa-chev', 'aria-hidden': 'true', text: '▾' }));
+      const box = el('div', { class: 'wa-msg' + (m.enabled === false ? ' off' : '') + (open ? ' open' : '') }, head);
+      if (!open) return box;
+
+      const bubble = el('div', { class: 'wa-bubble full' });
+      const upd = () => { bubble.textContent = fill((m.noPrefix ? '' : (cfg.prefix || '')) + (m.text || '')); preview.textContent = bubble.textContent; };
+      upd();
+      const ta = el('textarea', { class: 'form-control', rows: '2' });
+      ta.value = m.text || '';
+      ta.addEventListener('input', () => { m.text = ta.value; upd(); save(); });
+      const vars = el('div', { class: 'wa-chips' }, el('span', { class: 'wa-hint', text: t('m.vars') }),
+        ...['{time}', '{date}', '{day}', '{home}', '{name}'].map((v) => el('button', { type: 'button', class: 'wa-chip wa-ltr', text: v, onclick: () => {
+          const s = ta.selectionStart ?? ta.value.length;
+          ta.value = ta.value.slice(0, s) + v + ta.value.slice(ta.selectionEnd ?? s);
+          m.text = ta.value; upd(); save(); ta.focus();
+        } })));
+      const nameIn = input(m.name, (v) => {
+        // Renaming: freeze the old identity first, so Apple Home keeps the switch and its automations
+        if (!m.id && m.name) m.id = m.name;
+        m.name = v; head.querySelector('.wa-msg-main b').firstChild.textContent = v || '—'; save();
+      });
+      const out = el('span');
+      const body = el('div', { class: 'wa-msg-body' },
+        field(t('m.name'), nameIn),
+        field(t('m.text'), ta), vars,
+        el('p', { class: 'wa-hint', text: t('m.preview'), style: 'margin-top: 0.6rem' }), el('div', { class: 'wa-chat' }, bubble),
+        el('div', { style: 'margin-top: 0.6rem' },
+          toggle(t('m.urgent'), t('m.urgentD'), m.urgent, (v) => { m.urgent = v; save(); }),
+          toggle(t('m.noPrefix'), t('m.noPrefixD'), m.noPrefix, (v) => { m.noPrefix = v; upd(); save(); })),
+        el('details', {}, el('summary', { class: 'wa-hint', text: t('m.adv') }),
+          field(t('m.cool'), input(m.cooldownSeconds, (v) => { m.cooldownSeconds = v === '' ? undefined : Math.max(0, parseInt(v, 10) || 0); save(); }, { type: 'number', min: '0', class: 'form-control wa-ltr', placeholder: String(cfg.cooldownSeconds ?? 30) })),
+          field(t('m.group'), input(m.groupName, (v) => { m.groupName = v || undefined; save(); })),
+          field(t('m.chat'), input(m.chatId, (v) => { m.chatId = v || undefined; save(); }, { class: 'form-control wa-ltr' })),
+          m.id ? field(t('m.id'), input(m.id, () => {}, { class: 'form-control wa-ltr', readonly: true }), t('m.idD')) : null),
+        el('div', { class: 'wa-row', style: 'margin-top: 0.7rem' },
+          el('button', { type: 'button', class: 'wa-btn', text: t('m.send'), onclick: () => sendTest(m, out) }), out,
+          el('span', { style: 'flex: 1' }),
+          el('button', { type: 'button', class: 'wa-btn danger', text: t('m.del'), onclick: () => {
+            if (!confirm(t('m.delQ', { name: m.name }))) return;
+            list.splice(list.indexOf(m), 1); openKey = null; save(); renderMessages(); renderProgress();
+          } })));
+      box.append(body);
+      return box;
+    }
+
+    function renderPack() {
+      $('wa-pack-toggle').replaceChildren(toggle(t('pack.sec'), t('pack.secD'), cfg.securityPack, (v) => { cfg.securityPack = v; save(); renderProgress(); }));
+      const hint = $('wa-pack-hint');
+      hint.replaceChildren(document.createTextNode(t('pack.hint')), el('a', { href: 'https://www.npmjs.com/package/homebridge-linksys-velop', target: '_blank', rel: 'noopener', text: 'homebridge-linksys-velop' }), document.createTextNode(lang === 'he' ? ' (לראוטרים של Linksys).' : ' (for Linksys routers).'));
+      $('wa-pack').replaceChildren(...pack.map((m) => el('div', {}, el('b', { text: m.name.replace('WhatsApp אבטחה ', '') }), m.urgent ? el('span', { class: 'wa-urgent', text: '🚨' }) : null)));
+    }
+
+    function renderMore() {
+      $('f-prefix').value = cfg.prefix || ''; $('f-home').value = cfg.homeName || ''; $('f-cool').value = cfg.cooldownSeconds ?? '';
+      const q = cfg.quietHours || {};
+      const times = el('div', { class: 'wa-row', style: q.enabled ? 'margin: 0.3rem 0 0.6rem' : 'display: none' },
+        el('span', { text: t('more.from') }), input(q.start || '23:00', (v) => { obj('quietHours').start = v; save(); }, { type: 'time', class: 'form-control wa-ltr', style: 'max-width: 9rem' }),
+        el('span', { text: t('more.to') }), input(q.end || '07:00', (v) => { obj('quietHours').end = v; save(); }, { type: 'time', class: 'form-control wa-ltr', style: 'max-width: 9rem' }));
+      const masterName = field(t('more.masterName'), input(cfg.masterSwitchName || '', (v) => { cfg.masterSwitchName = v || undefined; save(); }, { placeholder: 'התראות וואטסאפ' }));
+      masterName.style.display = cfg.masterSwitch === false ? 'none' : '';
+      const groupName = field(t('more.groupName'), input(cfg.groupAccessoryName || '', (v) => { cfg.groupAccessoryName = v || undefined; save(); }, { placeholder: 'הודעות וואטסאפ' }));
+      groupName.style.display = cfg.groupAccessory ? '' : 'none';
+      $('wa-more').replaceChildren(
+        toggle(t('more.quiet'), t('more.quietD'), q.enabled, (v) => { const o = obj('quietHours'); o.enabled = v; o.start = o.start || '23:00'; o.end = o.end || '07:00'; save(); renderMore(); }), times,
+        toggle(t('more.master'), t('more.masterD'), cfg.masterSwitch !== false, (v) => { cfg.masterSwitch = v; save(); renderMore(); }), masterName,
+        toggle(t('more.groupAcc'), t('more.groupAccD'), cfg.groupAccessory, (v) => { cfg.groupAccessory = v; save(); renderMore(); }), groupName,
+        toggle(t('more.testStart'), t('more.testStartD'), cfg.sendTestOnStartup, (v) => { cfg.sendTestOnStartup = v; save(); }),
+        toggle(t('more.logGroups'), t('more.logGroupsD'), cfg.logGroups, (v) => { cfg.logGroups = v; save(); }),
+        toggle(t('more.debug'), t('more.debugD'), cfg.debug, (v) => { cfg.debug = v; save(); }));
+    }
+
+    function renderNews() {
+      if (!news || !news.versions || !news.versions.length) return;
+      $('c-new').style.display = '';
+      $('wa-new').replaceChildren(...news.versions.slice(0, 2).map((v) => el('div', {}, el('div', { class: 'wa-badge ok', text: v.version }),
+        el('ul', {}, ...(lang === 'he' ? v.he : v.en).map((x) => el('li', {}, rich(x)))))));
+    }
+
+    function applyLanguage() {
+      document.documentElement.setAttribute('dir', lang === 'he' ? 'rtl' : 'ltr');
+      document.documentElement.setAttribute('lang', lang);
+      for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.getAttribute('data-t'));
+      for (const b of document.querySelectorAll('[data-lang]')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+      document.querySelector('label[for="f-home"]').textContent = t('more.home', { home: '{home}' });
+      renderGuide(); renderConn(); renderDest(); renderMessages(); renderPack(); renderMore(); renderNews(); renderProgress();
+    }
+
+    async function init() {
+      const got = await homebridge.getPluginConfig();
+      cfg = got && got[0] ? got[0] : { platform: 'WhatsAppIsraelHebrew', name: 'WhatsApp Israel Hebrew', provider: 'greenapi', messages: [] };
+      if (!got || !got[0]) await homebridge.updatePluginConfig([cfg]);
+      lang = cfg.uiLanguage || ((navigator.language || '').toLowerCase().startsWith('he') ? 'he' : 'en');
+      try { pack = (await homebridge.request('/pack')).security || []; } catch (e) { pack = []; }
+      try { news = await homebridge.request('/changelog'); } catch (e) { news = null; }
+      if (!(cfg.messages || []).length) $('wa-guide').open = true;
+      applyLanguage();
+
+      for (const b of document.querySelectorAll('[data-lang]')) {
+        b.addEventListener('click', () => { lang = b.dataset.lang; cfg.uiLanguage = lang; save(true); applyLanguage(); });
+      }
+      for (const b of document.querySelectorAll('#wa-provider button')) {
+        b.addEventListener('click', () => { cfg.provider = b.dataset.p; conn = null; $('r-check').replaceChildren(); save(); renderConn(); renderProgress(); });
+      }
+      const bind = (id, fn) => $(id).addEventListener('input', () => { fn($(id).value.trim()); save(); });
+      bind('f-id', (v) => { obj('greenApi').idInstance = v; });
+      bind('f-token', (v) => { obj('greenApi').apiToken = v; });
+      bind('f-url', (v) => { obj('greenApi').apiUrl = v || undefined; });
+      bind('f-phone', (v) => { obj('callMeBot').phone = v; renderProgress(); });
+      bind('f-key', (v) => { obj('callMeBot').apiKey = v; renderProgress(); });
+      bind('f-group', (v) => { obj('defaultTarget').groupName = v || undefined; renderProgress(); });
+      bind('f-chat', (v) => { obj('defaultTarget').chatId = v || undefined; renderProgress(); });
+      bind('f-dphone', (v) => { obj('defaultTarget').phone = v || undefined; renderProgress(); });
+      $('f-prefix').addEventListener('input', () => { cfg.prefix = $('f-prefix').value || undefined; save(); });
+      bind('f-home', (v) => { cfg.homeName = v || undefined; });
+      bind('f-cool', (v) => { cfg.cooldownSeconds = v === '' ? undefined : Math.max(0, parseInt(v, 10) || 0); });
+      $('b-check').addEventListener('click', check);
+      $('b-groups').addEventListener('click', loadGroups);
+      $('b-test').addEventListener('click', () => sendTest(null, $('r-test')));
+      $('f-search').addEventListener('input', () => { search = $('f-search').value; renderMessages(); });
+      $('b-add').addEventListener('click', () => {
+        const list = cfg.messages || (cfg.messages = []);
+        let name = t('msgs.newName'), n = 2;
+        while (list.some((m) => m.name === name || m.id === name)) name = `${t('msgs.newName')} ${n++}`;
+        const m = { id: name, name, text: t('msgs.newText'), enabled: true, urgent: false };
+        list.unshift(m); openKey = keyOf(m); search = ''; $('f-search').value = '';
+        save(); renderMessages(); renderProgress();
+      });
+      homebridge.hideSchemaForm();
+      const g = cfg.greenApi || {};
+      if (cfg.provider !== 'callmebot' && g.idInstance && g.apiToken) check();
+    }
+
+    homebridge.addEventListener('configChanged', async () => {
+      const got = await homebridge.getPluginConfig();
+      if (got && got[0]) { cfg = got[0]; applyLanguage(); }
+    });
+
+    init().catch((e) => homebridge.toast.error(String((e && e.message) || e)));
+  })();
+</script>

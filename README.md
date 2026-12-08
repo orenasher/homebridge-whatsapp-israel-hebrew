@@ -9,8 +9,101 @@
 </p>
 
 <p align="center">
-  <a href="#עברית">🇮🇱 מדריך בעברית</a> · <a href="#english">🇬🇧 English guide</a>
+  <a href="#english">🇬🇧 English guide</a> · <a href="#עברית">🇮🇱 מדריך בעברית</a>
 </p>
+
+---
+
+## English
+
+### 🤔 What does it do?
+
+You write a message, for example *"🚪 The door opened"*, and a **switch** for it appears in Apple **Home**.
+When the switch turns on (usually from an automation), the message is sent to your family's **WhatsApp group**. That's it.
+
+---
+
+### ✅ Before you start
+
+| What | Why |
+|---|---|
+| **Homebridge**, working and paired with Apple Home | The plugin runs here |
+| **A second phone number** with WhatsApp (second SIM / cheap eSIM) | This number sends the messages (see below) |
+| **A free Green API account** | Connects the plugin to WhatsApp (step 2) |
+| **A WhatsApp group** | Where messages arrive (step 3) |
+
+> 💡 **Why a second number?** WhatsApp **doesn't notify you about messages you sent yourself**. With a separate "home" number, everyone gets notified, including you. You can start with your own number and switch later without changing anything in the plugin.
+
+---
+
+### 📱 Step 1 – WhatsApp for the "home" number
+
+Install **WhatsApp Business** and register it with the second number. It runs next to regular WhatsApp on the same phone.
+- 🍎 [WhatsApp Business on the App Store](https://apps.apple.com/app/whatsapp-business/id1386412706)
+- 🤖 [WhatsApp Business on Google Play](https://play.google.com/store/apps/details?id=com.whatsapp.w4b)
+
+### 🟢 Step 2 – Green API (free)
+
+1. Sign up at 👉 **[console.green-api.com](https://console.green-api.com)**.
+2. **Create instance** and choose the free **Developer** plan. Messages are unlimited, with a limit of 3 different chats per month. One group = one chat.
+3. **Link the home number:**
+   - **On your phone:** tap **"Link with phone number"**, enter the number in international format without `0` or `+` (e.g. `972541234567`), and you get an 8‑character code. Then in WhatsApp: **Settings → Linked devices → Link a device → "Link with phone number instead"** and enter the code.
+   - **On a computer:** choose **QR code** and scan it from the phone.
+4. Press **Reboot / refresh**. The status should turn green: **authorized**. ✅
+5. Copy **apiUrl**, **idInstance** and **apiTokenInstance**. 🔒 The token is a password, so never share it.
+
+### 👨‍👩‍👧 Step 3 – WhatsApp group
+
+Create a group (e.g. "Home alerts") from your regular WhatsApp, and add the home number and everyone who should get alerts. Note the **exact** group name.
+
+### ⬇️ Step 4 – Install
+
+Homebridge UI → **Plugins** → search **WhatsApp Israel Hebrew** → **Install**.
+Not found yet? Use the Homebridge UI Terminal: `sudo hb-service add homebridge-whatsapp-israel-hebrew@latest`
+
+### ⚙️ Step 5 – Configure
+
+> 🆕 Since v1.3.0 the plugin has its own **settings screen in WhatsApp colors**: iPhone‑style switches, ✓ checkmarks for each finished step, a **"Check connection"** button, a **"Show my groups"** button (tap a group to choose it), a **"Send a test message"** button, a live **preview bubble** for every message and a built‑in quick guide. It opens in Hebrew or English (switch at the top).
+
+1. **WhatsApp connection:** Green API, and paste the 3 values.
+2. **Destination:** the exact group name. Not sure? Tick **"Log my group list"** and copy the name from the log.
+3. **My messages:** **➕ Add message**. The switch name is what Home shows, and the text is what gets sent.
+4. Tick **"Send a test message on startup"**, then **Save** → **Restart**.
+
+✅ You should receive *"✅ … connected and working"* in the group within a minute.
+
+### 🏠 Step 6 – Apple Home automation
+
+Home app → **Automation** → **+** → choose a trigger → choose the message switch → **Turn On**. Done! 🎉
+
+### 🪄 Tips
+
+- Placeholders: `{time}` `{date}` `{day}` `{name}` `{home}`
+- **Enabled**, the **master switch**, **quiet hours** (only **urgent** messages get through) and **cooldown** let you choose exactly what you receive.
+- **Rename a switch without breaking automations:** before renaming, copy the **old** name into the message's **Stable ID** field.
+
+### 🛡️ Network security alerts pack
+
+In the settings, under **"4. Message packs"**, tick **"Network security alerts pack"** to add 9 switches starting with **"WhatsApp אבטחה"**: router spoofing, trap port, router settings changed, rogue DHCP server, SSH logins, Homebridge UI logins, unknown device, router firmware update and dangerous website.
+
+Turn them on from **any security sensor or plugin** in Apple Home: make one automation per sensor, **sensor detects → turn on the matching switch**.
+> 💡 **Example:** [homebridge-linksys-velop](https://www.npmjs.com/package/homebridge-linksys-velop) (for Linksys Velop routers) adds security sensors like these. Different router? Use only the switches that match the sensors you have, and leave the rest without automations.
+
+- Your existing switches are not changed, so their automations keep working.
+- To change a pack message's text, add a message in "My messages" with the same **Stable ID** (e.g. `security:firmware`). It replaces the pack's one.
+
+### 🆘 Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Message arrives but no notification | It was sent from **your** number. Use a separate home number (step 1). |
+| `group not found` | The name doesn't match. Enable "Log my group list" and copy it, or use the `…@g.us` ID. |
+| `notAuthorized` | WhatsApp got unlinked. Link it again in the Green API console. |
+| `HTTP 401/403` | Wrong idInstance or token. Copy them again. |
+| Switches missing in Home | If it runs as a child bridge, pair it once via its QR code in Homebridge UI. |
+| Only want messages to my own phone | Use [CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) (no groups). |
+
+Still stuck? Open a [GitHub issue](https://github.com/orenasher/homebridge-whatsapp-israel-hebrew/issues) with your log lines.
 
 ---
 
@@ -116,6 +209,8 @@
 ---
 
 ### ⚙️ שלב 5 – הגדרות
+
+> 🆕 מגרסה 1.3.0 יש לפלאגין **מסך הגדרות חדש בצבעי וואטסאפ**: מתגים כמו באייפון, סימני ✓ לכל שלב שהושלם, כפתור **"בדיקת חיבור"**, כפתור **"הצג את הקבוצות שלי"** (לוחצים על קבוצה כדי לבחור אותה), כפתור **"שלח הודעת בדיקה"**, **בועת תצוגה מקדימה** לכל הודעה ומדריך מהיר מובנה. המסך נפתח בעברית או באנגלית (מחליפים למעלה).
 
 בכרטיס של הפלאגין לוחצים **Settings** (⚙️). המסך מחולק ל‑4 חלקים:
 
@@ -239,97 +334,6 @@
 **עדיין תקועים?** פתחו בקשה ב‑[GitHub Issues](https://github.com/orenasher/homebridge-whatsapp-israel-hebrew/issues) וצרפו את השורות מהלוג.
 
 </div>
-
----
-
-## English
-
-### 🤔 What does it do?
-
-You write a message, for example *"🚪 The door opened"*, and a **switch** for it appears in Apple **Home**.
-When the switch turns on (usually from an automation), the message is sent to your family's **WhatsApp group**. That's it.
-
----
-
-### ✅ Before you start
-
-| What | Why |
-|---|---|
-| **Homebridge**, working and paired with Apple Home | The plugin runs here |
-| **A second phone number** with WhatsApp (second SIM / cheap eSIM) | This number sends the messages (see below) |
-| **A free Green API account** | Connects the plugin to WhatsApp (step 2) |
-| **A WhatsApp group** | Where messages arrive (step 3) |
-
-> 💡 **Why a second number?** WhatsApp **doesn't notify you about messages you sent yourself**. With a separate "home" number, everyone gets notified, including you. You can start with your own number and switch later without changing anything in the plugin.
-
----
-
-### 📱 Step 1 – WhatsApp for the "home" number
-
-Install **WhatsApp Business** and register it with the second number. It runs next to regular WhatsApp on the same phone.
-- 🍎 [WhatsApp Business on the App Store](https://apps.apple.com/app/whatsapp-business/id1386412706)
-- 🤖 [WhatsApp Business on Google Play](https://play.google.com/store/apps/details?id=com.whatsapp.w4b)
-
-### 🟢 Step 2 – Green API (free)
-
-1. Sign up at 👉 **[console.green-api.com](https://console.green-api.com)**.
-2. **Create instance** and choose the free **Developer** plan. Messages are unlimited, with a limit of 3 different chats per month. One group = one chat.
-3. **Link the home number:**
-   - **On your phone:** tap **"Link with phone number"**, enter the number in international format without `0` or `+` (e.g. `972541234567`), and you get an 8‑character code. Then in WhatsApp: **Settings → Linked devices → Link a device → "Link with phone number instead"** and enter the code.
-   - **On a computer:** choose **QR code** and scan it from the phone.
-4. Press **Reboot / refresh**. The status should turn green: **authorized**. ✅
-5. Copy **apiUrl**, **idInstance** and **apiTokenInstance**. 🔒 The token is a password, so never share it.
-
-### 👨‍👩‍👧 Step 3 – WhatsApp group
-
-Create a group (e.g. "Home alerts") from your regular WhatsApp, and add the home number and everyone who should get alerts. Note the **exact** group name.
-
-### ⬇️ Step 4 – Install
-
-Homebridge UI → **Plugins** → search **WhatsApp Israel Hebrew** → **Install**.
-Not found yet? Use the Homebridge UI Terminal: `sudo hb-service add homebridge-whatsapp-israel-hebrew@latest`
-
-### ⚙️ Step 5 – Configure
-
-1. **WhatsApp connection:** Green API, and paste the 3 values.
-2. **Destination:** the exact group name. Not sure? Tick **"Log my group list"** and copy the name from the log.
-3. **My messages:** **➕ Add message**. The switch name is what Home shows, and the text is what gets sent.
-4. Tick **"Send a test message on startup"**, then **Save** → **Restart**.
-
-✅ You should receive *"✅ … connected and working"* in the group within a minute.
-
-### 🏠 Step 6 – Apple Home automation
-
-Home app → **Automation** → **+** → choose a trigger → choose the message switch → **Turn On**. Done! 🎉
-
-### 🪄 Tips
-
-- Placeholders: `{time}` `{date}` `{day}` `{name}` `{home}`
-- **Enabled**, the **master switch**, **quiet hours** (only **urgent** messages get through) and **cooldown** let you choose exactly what you receive.
-- **Rename a switch without breaking automations:** before renaming, copy the **old** name into the message's **Stable ID** field.
-
-### 🛡️ Network security alerts pack
-
-In the settings, under **"4. Message packs"**, tick **"Network security alerts pack"** to add 9 switches starting with **"WhatsApp אבטחה"**: router spoofing, trap port, router settings changed, rogue DHCP server, SSH logins, Homebridge UI logins, unknown device, router firmware update and dangerous website.
-
-Turn them on from **any security sensor or plugin** in Apple Home: make one automation per sensor, **sensor detects → turn on the matching switch**.
-> 💡 **Example:** [homebridge-linksys-velop](https://www.npmjs.com/package/homebridge-linksys-velop) (for Linksys Velop routers) adds security sensors like these. Different router? Use only the switches that match the sensors you have, and leave the rest without automations.
-
-- Your existing switches are not changed, so their automations keep working.
-- To change a pack message's text, add a message in "My messages" with the same **Stable ID** (e.g. `security:firmware`). It replaces the pack's one.
-
-### 🆘 Troubleshooting
-
-| Problem | Fix |
-|---|---|
-| Message arrives but no notification | It was sent from **your** number. Use a separate home number (step 1). |
-| `group not found` | The name doesn't match. Enable "Log my group list" and copy it, or use the `…@g.us` ID. |
-| `notAuthorized` | WhatsApp got unlinked. Link it again in the Green API console. |
-| `HTTP 401/403` | Wrong idInstance or token. Copy them again. |
-| Switches missing in Home | If it runs as a child bridge, pair it once via its QR code in Homebridge UI. |
-| Only want messages to my own phone | Use [CallMeBot](https://www.callmebot.com/blog/free-api-whatsapp-messages/) (no groups). |
-
-Still stuck? Open a [GitHub issue](https://github.com/orenasher/homebridge-whatsapp-israel-hebrew/issues) with your log lines.
 
 ---
 

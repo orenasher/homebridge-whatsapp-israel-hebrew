@@ -2,6 +2,7 @@
   "pluginAlias": "WhatsAppIsraelHebrew",
   "pluginType": "platform",
   "singular": true,
+  "customUi": true,
   "headerDisplay": "<div dir=\"rtl\"><b>הודעות וואטסאפ בעברית מ‑Apple Home.</b> כל הודעה = מתג. מפעילים את המתג באוטומציה ← ההודעה נשלחת לקבוצה.<br><small>WhatsApp messages in Hebrew from Apple Home. Each message is a switch; turn it on in an automation to send it.</small><br><a href=\"https://github.com/orenasher/homebridge-whatsapp-israel-hebrew#readme\">📖 מדריך צעד‑אחר‑צעד / Step‑by‑step guide</a></div>",
   "footerDisplay": "<div dir=\"rtl\"><small>משתנים שאפשר לכתוב בתוך ההודעה / Placeholders: <code>{time}</code> שעה, <code>{date}</code> תאריך, <code>{day}</code> יום בשבוע, <code>{name}</code> שם ההודעה, <code>{home}</code> שם הבית</small></div>",
   "schema": {
@@ -223,6 +224,14 @@
         "title": "לוג מפורט / Debug log",
         "type": "boolean",
         "default": false
+      },
+      "uiLanguage": {
+        "title": "Settings language / שפת מסך ההגדרות",
+        "type": "string",
+        "enum": [
+          "en",
+          "he"
+        ]
       }
     }
   },

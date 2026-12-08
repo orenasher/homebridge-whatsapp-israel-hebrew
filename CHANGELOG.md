@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.3.0 — 2026-12-08
+
+### What's new
+- 🎨 **New settings screen in WhatsApp colors**, much easier to use:
+  - iPhone‑style switches and ✓ checkmarks for every finished step, plus a progress bar at the top.
+  - **"Check connection"** button that shows if WhatsApp is linked, and explains what to fix if not.
+  - **"Show my groups"** button: tap a group to choose it, so no more typing the exact name.
+  - **"Send a test message"** button, and a test button on every message.
+  - Every message shows a **WhatsApp‑style preview bubble**, with buttons to insert {time}, {date}, {day} and {home}.
+  - Search box for long message lists.
+  - Built‑in **quick setup guide** with all the links (WhatsApp Business, Green API).
+  - **Renaming a switch is now safe**: the screen keeps its stable ID, so automations keep working.
+  - Opens in Hebrew or English, with a switch at the top.
+- 📖 The guide on GitHub now has English first and Hebrew after it.
+
+### מה חדש
+- 🎨 **מסך הגדרות חדש בצבעי וואטסאפ**, הרבה יותר קל לשימוש:
+  - מתגים כמו באייפון וסימני ✓ לכל שלב שהושלם, ופס התקדמות למעלה.
+  - כפתור **"בדיקת חיבור"** שמראה אם הוואטסאפ מקושר, ומסביר מה לתקן אם לא.
+  - כפתור **"הצג את הקבוצות שלי"**: לוחצים על קבוצה כדי לבחור אותה, בלי להקליד את השם המדויק.
+  - כפתור **"שלח הודעת בדיקה"**, וכפתור בדיקה בכל הודעה.
+  - לכל הודעה יש **בועת תצוגה מקדימה בסגנון וואטסאפ**, עם כפתורים להוספת {time}, {date}, {day} ו‑{home}.
+  - חיפוש ברשימת ההודעות.
+  - **מדריך התקנה מהיר** מובנה עם כל הקישורים (WhatsApp Business, ‏Green API).
+  - **שינוי שם של מתג בטוח**: המסך שומר על המזהה הקבוע, כך שהאוטומציות ממשיכות לעבוד.
+  - נפתח בעברית או באנגלית, עם מתג החלפה למעלה.
+- 📖 המדריך ב‑GitHub עכשיו באנגלית קודם, ואחריו בעברית.
+
 ## 1.2.1 — 2026-12-08
 
 ### What's new
