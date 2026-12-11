@@ -46,5 +46,8 @@ jobs:
             echo "Version $V already published - nothing to do."
             echo "skip=true" >> "$GITHUB_OUTPUT"
           fi
+      # keeps the community links (WhatsApp channel, community, Facebook, Telegram) in every version
+      - if: steps.check.outputs.skip != 'true'
+        run: node .github/scripts/ensure-promo.cjs
       - if: steps.check.outputs.skip != 'true'
         run: npm publish --provenance --access public --tag latest
