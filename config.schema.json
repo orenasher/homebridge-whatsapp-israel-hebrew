@@ -11,8 +11,7 @@
       "name": {
         "title": "שם / Name",
         "type": "string",
-        "default": "WhatsApp Israel Hebrew",
-        "required": true
+        "default": "WhatsApp Israel Hebrew"
       },
       "provider": {
         "title": "שירות שליחה / Sending service",
@@ -99,13 +98,11 @@
             "name": {
               "title": "שם המתג ב‑Apple Home / Switch name",
               "type": "string",
-              "required": true,
               "placeholder": "דלת הכניסה נפתחה"
             },
             "text": {
               "title": "טקסט ההודעה / Message text",
               "type": "string",
-              "required": true,
               "placeholder": "🚪 דלת הכניסה נפתחה ב‑{time}"
             },
             "enabled": {
@@ -142,7 +139,11 @@
               "type": "boolean",
               "default": false
             }
-          }
+          },
+          "required": [
+            "name",
+            "text"
+          ]
         }
       },
       "securityPack": {
@@ -233,7 +234,10 @@
           "he"
         ]
       }
-    }
+    },
+    "required": [
+      "name"
+    ]
   },
   "layout": [
     "name",
