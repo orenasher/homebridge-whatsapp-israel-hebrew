@@ -6,11 +6,11 @@ on:
   # publishes when a new version reaches main (an already published version is skipped)
   push:
     branches: [main]
-    paths: [package.json]
+    paths: [package.json, CHANGELOG.md, .github/workflows/publish.yml]
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 jobs:
@@ -24,6 +24,20 @@ jobs:
           registry-url: https://registry.npmjs.org
       - run: npm install -g npm@latest
       - run: npm test
+      # "What's new" for every version: a GitHub release with this version's CHANGELOG section
+      # and the WhatsApp community links (Homebridge UI shows it as the release notes)
+      - name: GitHub release with what's new
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          node .github/scripts/whats-new.cjs --notes-only
+          if gh release view "v$V" >/dev/null 2>&1; then
+            gh release edit "v$V" --notes-file release-notes.md
+          else
+            gh release create "v$V" --title "v$V" --notes-file release-notes.md --latest
+          fi
+          rm -f release-notes.md
       - name: Skip if this version is already on npm (e.g. published from the Pi)
         id: check
         run: |
