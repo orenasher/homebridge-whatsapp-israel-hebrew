@@ -5,6 +5,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/homebridge-whatsapp-israel-hebrew"><img src="https://img.shields.io/npm/v/homebridge-whatsapp-israel-hebrew" alt="npm"></a>
+  <a href="https://github.com/homebridge/homebridge/wiki/Verified-Plugins"><img src="https://img.shields.io/badge/homebridge-verified-blueviolet?color=%23491F59&style=flat&logoColor=%23FFFFFF&logo=homebridge" alt="verified-by-homebridge"></a>
   <a href="https://paypal.me/orenasher"><img src="https://img.shields.io/badge/donate-PayPal-red" alt="donate"></a>
 </p>
 
@@ -53,6 +54,8 @@ When the switch turns on (usually from an automation), the message is sent to yo
 | **A second phone number** with WhatsApp (second SIM / cheap eSIM) | This number sends the messages (see below) |
 | **A free Green API account** | Connects the plugin to WhatsApp (step 2) |
 | **A WhatsApp group** | Where messages arrive (step 3) |
+
+> ⚠️ **Good to know:** Green API and CallMeBot are **unofficial third‑party gateways**, not WhatsApp services. Linking a number to Green API gives that service access to that WhatsApp account (it works like a linked device). That's exactly why we recommend a **separate "home" number** and not your personal one. You can unlink it any time from WhatsApp → Settings → Linked devices.
 
 > 💡 **Why a second number?** WhatsApp **doesn't notify you about messages you sent yourself**. With a separate "home" number, everyone gets notified, including you. You can start with your own number and switch later without changing anything in the plugin.
 
@@ -157,6 +160,8 @@ Still stuck? Open a [GitHub issue](https://github.com/orenasher/homebridge-whats
 | **מספר טלפון נוסף** עם וואטסאפ, למשל סים שני או eSIM זול | המספר הזה ישלח את ההודעות. הסבר בהמשך | ☐ |
 | **חשבון חינמי ב‑Green API** | השירות שמחבר את הפלאגין לוואטסאפ | ☐ (נפתח בשלב 2) |
 | **קבוצת וואטסאפ** | לשם יגיעו ההודעות | ☐ (נפתח בשלב 3) |
+
+> ⚠️ **חשוב לדעת:** ‏Green API ו‑CallMeBot הם **שירותי צד שלישי לא רשמיים**, לא של וואטסאפ. כשמקשרים מספר ל‑Green API, השירות מקבל גישה לחשבון הוואטסאפ של המספר הזה (כמו מכשיר מקושר). בדיוק בגלל זה אנחנו ממליצים על **מספר נפרד ל"בית"** ולא על המספר האישי שלכם. אפשר לנתק אותו בכל רגע: וואטסאפ ← הגדרות ← מכשירים מקושרים.
 
 > 💡 **למה צריך מספר נוסף?**
 > וואטסאפ **לא מצלצל לכם על הודעות ששלחתם בעצמכם**.

@@ -445,7 +445,9 @@ class WhatsAppIsraelHebrewPlatform {
       for (let attempt = 1; attempt <= 2; attempt++) {
         try {
           const r = await this.provider.send(target, text);
-          this.log.info(`Sent "${message.name}" → ${r.chatId} / נשלח`);
+          this.log.info(`Sent "${message.name}" / נשלח`);
+          // the recipient (phone number or chat ID) is shown only in debug logging
+          if (this.config.debug) this.log.info(`  → ${r.chatId}`); else this.log.debug(`  → ${r.chatId}`);
           return;
         } catch (e) {
           if (attempt === 2) {

@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.4 — 2026-12-12
+
+### What's new
+- 🏅 **Verified by Homebridge!** The plugin is now officially verified, with the badge in the README.
+- 🔒 **More privacy in the log:** the recipient's phone number or chat ID is no longer shown in the normal log, only in debug logging.
+- ⚠️ The guide now explains that Green API and CallMeBot are unofficial third‑party gateways, and why a separate "home" number is recommended.
+- 📝 Release notes added for all earlier versions.
+
+### מה חדש
+- 🏅 **הפלאגין קיבל אימות רשמי של Homebridge (Verified)!** התג מופיע עכשיו במדריך.
+- 🔒 **יותר פרטיות בלוג:** מספר הטלפון או מזהה הקבוצה של הנמען כבר לא מופיעים בלוג הרגיל, רק בלוג המפורט (debug).
+- ⚠️ המדריך מסביר עכשיו ש‑Green API ו‑CallMeBot הם שירותי צד שלישי לא רשמיים, ולמה מומלץ מספר נפרד ל"בית".
+- 📝 נוספו הערות "מה חדש" לכל הגרסאות הקודמות.
+
 ## 1.3.3 — 2026-12-11
 
 ### What's new
@@ -76,41 +90,35 @@
 - המתגים הקיימים לא משתנים ולא נוצרים מחדש, כך שכל האוטומציות ממשיכות לעבוד.
 - **יותר מ‑95 הודעות?** HomeKit מאפשר רק כ‑100 מתגים באביזר אחד. מתגים חדשים עוברים עכשיו לאביזר שני, "הודעות וואטסאפ 2", והמתגים הקיימים נשארים במקומם.
 
-
 ## 1.1.2 — 2026-12-02
 
+### What's new
+- ✅ **Node.js 26 support**: the plugin is now marked compatible with Node 26 in Homebridge UI. No code changes.
+
 ### מה חדש
-- ✅ **תמיכה ב‑Node.js 26** – הפלאגין מסומן עכשיו כתואם ל‑Node 26 ב‑Homebridge UI. אין שינוי בקוד, והעדכון בטוח לחלוטין.
-- ✅ **Node.js 26 support** – the plugin is now marked compatible with Node 26 in Homebridge UI. No code changes.
+- ✅ **תמיכה ב‑Node.js 26**: הפלאגין מסומן עכשיו כתואם ל‑Node 26 ב‑Homebridge UI. אין שינוי בקוד, והעדכון בטוח לחלוטין.
 
 ## 1.1.1 — 2026-12-01
-
-### מה חדש
-- 📖 **מדריך התקנה חדש וידידותי** בעברית ובאנגלית: 6 שלבים פשוטים עם כל הקישורים (WhatsApp Business, ‏Green API), חיבור עם קוד מהטלפון, טבלת "מה צריך לפני שמתחילים", טיפים ופתרון תקלות נפוצות.
-- אין שינוי בקוד, והעדכון בטוח לחלוטין.
 
 ### What's new
 - 📖 **New beginner-friendly install guide** in Hebrew and English: 6 simple steps with all the links, phone-code linking, a checklist, tips and troubleshooting.
 - No code changes, so the update is completely safe.
 
-## 1.1.0 — 2026-11-28
-
 ### מה חדש
-- **שינוי שם מתג בלי לשבור אוטומציות:** שדה חדש "מזהה קבוע" (`id`) בכל הודעה. כשהוא מוגדר, אפשר לשנות את שם המתג וה‑Apple Home ישמור על אותו מתג ועל כל האוטומציות שלו.
-- הגנת הכפילויות (זמן ההמתנה) עובדת לפי המזהה הקבוע.
+- 📖 **מדריך התקנה חדש וידידותי** בעברית ובאנגלית: 6 שלבים פשוטים עם כל הקישורים (WhatsApp Business, ‏Green API), חיבור עם קוד מהטלפון, טבלת "מה צריך לפני שמתחילים", טיפים ופתרון תקלות נפוצות.
+- אין שינוי בקוד, והעדכון בטוח לחלוטין.
+
+## 1.1.0 — 2026-11-28
 
 ### What's new
 - **Rename switches without breaking automations:** new per-message "Stable ID" (`id`) field. When set, you can rename a switch and Apple Home keeps the same switch and all its automations.
 - Duplicate protection (cooldown) now tracks the stable ID.
 
-## 1.0.0 — 2026-11-27
-
 ### מה חדש
-- גרסה ראשונה: הודעות וואטסאפ בעברית מתוך Apple Home — מתג לכל הודעה.
-- שליחה לקבוצת וואטסאפ לפי **שם הקבוצה** (Green API), או לטלפון (CallMeBot).
-- משתנים בתוך ההודעה: `{time}`, `{date}`, `{day}`, `{name}`, `{home}`.
-- מתג ראשי להשתקת כל ההתראות, שעות שקט, הודעות דחופות, מניעת כפילויות.
-- אפשרות לאחד את כל המתגים לאביזר אחד.
+- **שינוי שם מתג בלי לשבור אוטומציות:** שדה חדש "מזהה קבוע" (`id`) בכל הודעה. כשהוא מוגדר, אפשר לשנות את שם המתג וה‑Apple Home ישמור על אותו מתג ועל כל האוטומציות שלו.
+- הגנת הכפילויות (זמן ההמתנה) עובדת לפי המזהה הקבוע.
+
+## 1.0.0 — 2026-11-27
 
 ### What's new
 - First release: Hebrew WhatsApp messages from Apple Home — one switch per message.
@@ -118,3 +126,10 @@
 - Placeholders: `{time}`, `{date}`, `{day}`, `{name}`, `{home}`.
 - Master mute switch, quiet hours, urgent messages, duplicate protection.
 - Option to group all switches into one accessory.
+
+### מה חדש
+- גרסה ראשונה: הודעות וואטסאפ בעברית מתוך Apple Home — מתג לכל הודעה.
+- שליחה לקבוצת וואטסאפ לפי **שם הקבוצה** (Green API), או לטלפון (CallMeBot).
+- משתנים בתוך ההודעה: `{time}`, `{date}`, `{day}`, `{name}`, `{home}`.
+- מתג ראשי להשתקת כל ההתראות, שעות שקט, הודעות דחופות, מניעת כפילויות.
+- אפשרות לאחד את כל המתגים לאביזר אחד.
