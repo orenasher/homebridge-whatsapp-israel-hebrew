@@ -1,4 +1,5 @@
 <p align="center">
+  <img src="assets/icon.png" alt="WhatsApp Israel Hebrew" width="140"><br>
   <b>WhatsApp Israel Hebrew</b><br>
   הודעות וואטסאפ בעברית מתוך Apple Home · Hebrew WhatsApp messages from Apple Home
 </p>
