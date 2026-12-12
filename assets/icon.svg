@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2be37a"/><stop offset="1" stop-color="#0f8f6f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- speech bubble -->
+  <path d="M256 92c-96 0-172 70-172 158 0 34 11 65 31 91l-20 66 70-21c27 15 58 23 91 23 96 0 172-70 172-159S352 92 256 92z" fill="#fff"/>
+  <!-- house -->
+  <path d="M256 160l-92 78h26v82h48v-56h36v56h48v-82h26z" fill="#0f8f6f"/>
+  <!-- Israel flag ribbon -->
+  <g transform="translate(352 352)">
+    <circle r="62" fill="#fff" stroke="#0f8f6f" stroke-width="8"/>
+    <rect x="-44" y="-30" width="88" height="7" fill="#0038b8"/>
+    <rect x="-44" y="23" width="88" height="7" fill="#0038b8"/>
+    <path d="M0 -20 L17.3 10 L-17.3 10 Z M0 20 L17.3 -10 L-17.3 -10 Z" fill="none" stroke="#0038b8" stroke-width="4.5" stroke-linejoin="round"/>
+  </g>
+</svg>
