@@ -89,6 +89,18 @@ function normalizePhone(p) {
   return digits;
 }
 
+// Error texts can hold the web address, and the address holds the token: never let it reach the log or the settings page.
+function hideSecret(error, ...secrets) {
+  let text = String((error && error.message) || error);
+  for (const secret of secrets) {
+    if (!secret) continue;
+    for (const form of new Set([secret, encodeURIComponent(secret), encodeURI(secret), new URLSearchParams({ s: secret }).toString().slice(2)])) {
+      text = text.split(form).join('***');
+    }
+  }
+  return new Error(text);
+}
+
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
@@ -114,6 +126,14 @@ class GreenApiProvider {
   }
 
   async request(method, body) {
+    try {
+      return await this.fetchJson(method, body);
+    } catch (e) {
+      throw hideSecret(e, this.token);
+    }
+  }
+
+  async fetchJson(method, body) {
     const res = await fetch(this.url(method), {
       method: body ? 'POST' : 'GET',
       headers: body ? { 'Content-Type': 'application/json' } : undefined,
@@ -192,6 +212,14 @@ class CallMeBotProvider {
   }
 
   async send(target, message) {
+    try {
+      return await this.sendNow(target, message);
+    } catch (e) {
+      throw hideSecret(e, this.apiKey);
+    }
+  }
+
+  async sendNow(target, message) {
     const phone = target.phone ? normalizePhone(target.phone) : this.phone;
     const url = 'https://api.callmebot.com/whatsapp.php?' + new URLSearchParams({
       phone, text: message, apikey: this.apiKey,

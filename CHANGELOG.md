@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.6 — 2026-12-30
+
+### What's new
+- 🔒 **The Green API token and the CallMeBot key stay out of the log** – with a typing mistake in the API address, the error message could show the token.
+
+### מה חדש
+- 🔒 **הטוקן של Green API והמפתח של CallMeBot לא מופיעים בלוג** – כשהייתה טעות הקלדה בכתובת ה-API, הודעת השגיאה יכלה להציג את הטוקן.
+
 ## 1.3.5 — 2026-12-29
 
 ### What's new
